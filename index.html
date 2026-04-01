@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>FitCoach — Danielle</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#0a0a0f;color:#f0f0f8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh}
+:root{--acc:#c8f542;--sur:#111118;--card:#16161f;--bor:#22222e;--mut:#6b6b80;--red:#ff4d6d;--blu:#4da6ff;--ora:#ff9f43}
+
+/* HEADER */
+.hdr{background:var(--sur);border-bottom:1px solid var(--bor);padding:12px 16px;position:sticky;top:0;z-index:100}
+.hdr-inner{max-width:680px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:900;letter-spacing:-0.5px}
+.logo span{color:var(--acc)}
+.logo-sub{font-size:9px;color:var(--mut);letter-spacing:2px;margin-top:1px}
+
+/* STATS BAR */
+.stats{background:var(--sur);border-bottom:1px solid var(--bor)}
+.stats-inner{max-width:680px;margin:0 auto;display:flex}
+.stat{flex:1;text-align:center;padding:8px 4px}
+.stat-n{font-size:18px;font-weight:900;color:var(--mut);transition:color .2s}
+.stat-n.lit{color:var(--acc)}
+.stat-l{font-size:9px;color:var(--mut)}
+
+/* TABS */
+.tabs{background:var(--sur);border-bottom:1px solid var(--bor);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabs-inner{max-width:680px;margin:0 auto;display:flex;min-width:max-content;width:100%}
+.tb{flex:1;min-width:70px;padding:11px 4px;background:none;border:none;border-bottom:2px solid transparent;color:var(--mut);cursor:pointer;font-size:11px;font-weight:500;font-family:inherit;white-space:nowrap;transition:all .15s}
+.tb.on{border-bottom-color:var(--acc);color:var(--acc);font-weight:800}
+
+/* CONTENT */
+.content{max-width:680px;margin:0 auto;padding:16px 14px 100px}
+.sec{display:none}.sec.on{display:flex;flex-direction:column;gap:12px}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--bor);border-radius:14px;padding:16px}
+.card.acc{border-color:#c8f54244}
+
+/* SECTION HEADER */
+.sec-hdr{display:flex;justify-content:space-between;align-items:flex-start}
+.sec-title{font-size:18px;font-weight:900}
+.sec-sub{font-size:11px;color:var(--mut);margin-top:2px}
+
+/* BUTTONS */
+.btn{background:var(--acc);color:#0a0a0f;border:2px solid var(--acc);border-radius:10px;padding:10px 18px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;transition:opacity .15s}
+.btn:active{opacity:.8}
+.btn.out{background:transparent;color:var(--acc)}
+.btn.sm{padding:6px 12px;font-size:12px}
+.btn.red{background:transparent;color:var(--red);border-color:var(--red)}
+.btn.blu{background:transparent;color:var(--blu);border-color:var(--blu)}
+.btn.mut{background:transparent;color:var(--mut);border-color:var(--mut)}
+
+/* FORMS */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:10px;color:var(--mut);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+input,select,textarea{background:var(--sur);border:1px solid var(--bor);border-radius:10px;padding:10px 12px;color:#f0f0f8;font-size:14px;font-family:inherit;outline:none;width:100%;-webkit-appearance:none}
+input[type=range]{padding:6px 0;border:none;background:transparent;-webkit-appearance:auto}
+textarea{resize:vertical;min-height:72px}
+select option{background:var(--card)}
+.btn-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+/* BADGES */
+.badge{display:inline-block;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700}
+
+/* ENTRY */
+.entry{background:var(--card);border:1px solid var(--bor);border-radius:12px;padding:14px;position:relative}
+.entry-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.entry-date{font-size:11px;color:var(--mut)}
+.del{background:none;border:none;color:var(--mut);cursor:pointer;font-size:16px;padding:2px 4px;line-height:1}
+.del:active{color:var(--red)}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.entry-text{font-size:13px;white-space:pre-line;line-height:1.5}
+.entry-note{font-size:12px;color:var(--mut);font-style:italic;margin-top:6px}
+
+/* MACRO ROW */
+.macro-row{display:flex;gap:12px;flex-wrap:wrap}
+.macro{text-align:center}
+.macro-v{font-weight:800;font-size:18px}
+.macro-l{font-size:10px;color:var(--mut)}
+
+/* MEASURE GRID */
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+.mitem{text-align:center}
+.mval{font-weight:800;font-size:18px}
+.munit{font-size:10px;color:var(--mut)}
+.mdiff{font-size:10px;margin-top:1px}
+
+/* CHAT */
+.chat-area{min-height:220px;max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.msg{display:flex}
+.msg.u{justify-content:flex-end}
+.bubble{max-width:83%;padding:9px 13px;font-size:13px;line-height:1.55;white-space:pre-wrap;border-radius:14px}
+.msg.u .bubble{background:var(--acc);color:#0a0a0f;border-radius:14px 14px 4px 14px}
+.msg.a .bubble{background:var(--sur);color:#f0f0f8;border:1px solid var(--bor);border-radius:14px 14px 14px 4px}
+.chat-row{display:flex;gap:8px;margin-top:8px}
+.chat-inp{flex:1;background:var(--sur);border:1px solid var(--bor);border-radius:12px;padding:12px 14px;color:#f0f0f8;font-size:14px;font-family:inherit;outline:none}
+.empty{text-align:center;color:var(--mut);padding:32px 10px}
+.empty-ico{font-size:34px;margin-bottom:10px}
+
+/* TOGGLE PANEL */
+.panel{display:none;margin-top:10px}
+.panel.on{display:block}
+
+/* HABIT ROW */
+.hrow{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+
+/* WEEKLY SUMMARY */
+.week-card{background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:16px}
+.week-title{font-size:11px;color:var(--acc);font-weight:700;letter-spacing:1px;margin-bottom:12px}
+.week-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.week-item{text-align:center}
+.week-val{font-size:22px;font-weight:900;color:var(--acc)}
+.week-lbl{font-size:10px;color:var(--mut);margin-top:2px}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bor);border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-inner">
+    <div>
+      <div class="logo"><span>FIT</span>COACH</div>
+      <div class="logo-sub">RECOMPOSICIÓN CORPORAL</div>
+    </div>
+    <div style="font-size:13px;color:var(--acc);font-weight:700">Danielle 💪</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-l">💪 Entrenos</div><div class="stat-n" id="sw">0</div></div>
+    <div class="stat"><div class="stat-l">🥗 Nutrición</div><div class="stat-n" id="sn">0</div></div>
+    <div class="stat"><div class="stat-l">📏 Medidas</div><div class="stat-n" id="sm">0</div></div>
+    <div class="stat"><div class="stat-l">🌙 Hábitos</div><div class="stat-n" id="sh">0</div></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tabs-inner">
+    <button class="tb on" onclick="showTab(0)">🤖 Coach</button>
+    <button class="tb" onclick="showTab(1)">💪 Entrenos</button>
+    <button class="tb" onclick="showTab(2)">🥗 Nutrición</button>
+    <button class="tb" onclick="showTab(3)">📏 Medidas</button>
+    <button class="tb" onclick="showTab(4)">🌙 Hábitos</button>
+    <button class="tb" onclick="showTab(5)">📊 Semana</button>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- ══ COACH ══ -->
+  <div class="sec on" id="s0">
+    <div class="sec-hdr">
+      <div><div class="sec-title">Coach IA</div><div class="sec-sub">Analiza todos tus datos reales</div></div>
+      <div style="display:flex;gap:6px">
+        <button class="btn sm blu" onclick="tog('import-panel')">📋 Historial</button>
+        <button class="btn sm red" onclick="clearChat()">🗑</button>
+      </div>
+    </div>
+
+    <!-- IMPORT PANEL -->
+    <div class="panel" id="import-panel">
+      <div class="card">
+        <div style="font-size:12px;color:var(--mut);margin-bottom:8px">Pega aquí el texto copiado de tu historial de ChatGPT. Se guarda en tu teléfono y el coach lo usará siempre como contexto.</div>
+        <textarea id="import-txt" placeholder="Pega aquí tu historial anterior..."></textarea>
+        <div class="btn-row">
+          <button class="btn sm" onclick="saveImport()">💾 Guardar historial</button>
+          <button class="btn sm mut" onclick="tog('import-panel')">Cancelar</button>
+        </div>
+        <div id="import-status" style="margin-top:8px;font-size:12px;color:var(--acc)"></div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:12px">
+      <div class="chat-area" id="chat-area">
+        <div class="empty" id="chat-empty">
+          <div class="empty-ico">🤖</div>
+          <div style="font-size:13px;line-height:1.6">¡Hola Danielle!<br>Soy tu coach especializado en recomposición corporal.<br>Pregúntame lo que necesites — analizo tus datos reales.</div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-row">
+      <input class="chat-inp" id="chat-inp" placeholder="Ej: ¿Cuánto entrené esta semana?" onkeydown="if(event.key==='Enter'&&!event.shiftKey)sendMsg()">
+      <button class="btn" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+
+  <!-- ══ ENTRENOS ══ -->
+  <div class="sec" id="s1">
+    <div class="sec-hdr">
+      <div><div class="sec-title">Entrenamientos</div><div class="sec-sub" id="w-sub">0 sesiones registradas</div></div>
+      <button class="btn" onclick="tog('w-form')">+ Registrar</button>
+    </div>
+
+    <div class="panel card" id="w-form">
+      <div class="grid2">
+        <div class="field"><label>Fecha</label><input type="date" id="w-date"></div>
+        <div class="field"><label>Tipo</label>
+          <select id="w-type">
+            <option>Fuerza — Glúteos/Piernas</option>
+            <option>Fuerza — Tren superior</option>
+            <option>Fuerza — Full body</option>
+            <option>Cardio Zona 2</option>
+            <option>HIIT</option>
+            <option>Movilidad</option>
+            <option>Mixto</option>
+          </select>
+        </div>
+        <div class="field"><label>Duración (min)</label><input type="number" id="w-dur" placeholder="34"></div>
+        <div class="field"><label>Volumen total (kg)</label><input type="number" id="w-vol" placeholder="3700"></div>
+        <div class="field"><label>FC promedio (bpm)</label><input type="number" id="w-fc" placeholder="110"></div>
+        <div class="field"><label>FC máxima (bpm)</label><input type="number" id="w-fcmax" placeholder="126"></div>
+        <div class="field"><label>Percepción esfuerzo: <span id="w-rpe-v">5/10</span></label>
+          <input type="range" min="1" max="10" value="5" id="w-rpe" oninput="document.getElementById('w-rpe-v').textContent=this.value+'/10'" style="accent-color:var(--acc)">
+        </div>
+        <div class="field full"><label>Ejercicios realizados</label>
+          <textarea id="w-exer" placeholder="Hip thrust 4x12 40kg&#10;RDL 4x10 35kg&#10;Squat 3x10 30kg"></textarea>
+        </div>
+        <div class="field full"><label>Notas</label><input id="w-notes" placeholder="Cómo te sentiste, ajustes, etc."></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="addWorkout()">Guardar sesión</button>
+        <button class="btn mut" onclick="tog('w-form')">Cancelar</button>
+      </div>
+    </div>
+
+    <div id="w-list"></div>
+  </div>
+
+  <!-- ══ NUTRICIÓN ══ -->
+  <div class="sec" id="s2">
+    <div class="sec-hdr">
+      <div><div class="sec-title">Nutrición</div><div class="sec-sub" id="n-sub">0 días registrados</div></div>
+      <button class="btn" onclick="tog('n-form')">+ Registrar</button>
+    </div>
+
+    <div class="panel card" id="n-form">
+      <div class="grid2">
+        <div class="field"><label>Fecha</label><input type="date" id="n-date"></div>
+        <div class="field"><label>Calorías (kcal)</label><input type="number" id="n-cal" placeholder="1600"></div>
+        <div class="field"><label>Proteína (g)</label><input type="number" id="n-prot" placeholder="90"></div>
+        <div class="field"><label>Carbohidratos (g)</label><input type="number" id="n-carb" placeholder="160"></div>
+        <div class="field"><label>Grasas (g)</label><input type="number" id="n-fat" placeholder="55"></div>
+        <div class="field"><label>Agua (L)</label><input type="number" id="n-water" step="0.1" placeholder="2.0"></div>
+        <div class="field full"><label>Comidas del día</label>
+          <textarea id="n-meals" placeholder="Desayuno: 2 huevos + pan + café&#10;Almuerzo: pollo + arroz&#10;Cena: sandwich/chacarero&#10;Snacks: queque casero"></textarea>
+        </div>
+        <div class="field full"><label>Notas</label><input id="n-notes" placeholder="Hambre, saciedad, digestión SII..."></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="addNutrition()">Guardar</button>
+        <button class="btn mut" onclick="tog('n-form')">Cancelar</button>
+      </div>
+    </div>
+
+    <div id="n-list"></div>
+  </div>
+
+  <!-- ══ MEDIDAS ══ -->
+  <div class="sec" id="s3">
+    <div class="sec-hdr">
+      <div><div class="sec-title">Medidas</div><div class="sec-sub" id="m-sub">0 registros</div></div>
+      <button class="btn" onclick="tog('m-form')">+ Registrar</button>
+    </div>
+
+    <div id="m-latest"></div>
+
+    <div class="panel card" id="m-form">
+      <div class="grid2">
+        <div class="field"><label>Fecha</label><input type="date" id="m-date"></div>
+        <div class="field"><label>Peso (kg)</label><input type="number" id="m-w" step="0.1" placeholder="54.5"></div>
+        <div class="field"><label>% Grasa corporal</label><input type="number" id="m-bf" step="0.1" placeholder="25"></div>
+        <div class="field"><label>Cintura (cm)</label><input type="number" id="m-wai" placeholder="72"></div>
+        <div class="field"><label>Abdomen (cm)</label><input type="number" id="m-abd" placeholder="80"></div>
+        <div class="field"><label>Cadera (cm)</label><input type="number" id="m-hip" placeholder="95"></div>
+        <div class="field"><label>Glúteo máx (cm)</label><input type="number" id="m-glu" placeholder="98"></div>
+        <div class="field"><label>Muslo (cm)</label><input type="number" id="m-thi" placeholder="55"></div>
+        <div class="field"><label>Brazo (cm)</label><input type="number" id="m-arm" placeholder="28"></div>
+        <div class="field full"><label>Notas</label><input id="m-notes" placeholder="Hora del día, ciclo menstrual, etc."></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="addMeasurement()">Guardar medidas</button>
+        <button class="btn mut" onclick="tog('m-form')">Cancelar</button>
+      </div>
+    </div>
+
+    <div id="m-list"></div>
+  </div>
+
+  <!-- ══ HÁBITOS ══ -->
+  <div class="sec" id="s4">
+    <div class="sec-hdr">
+      <div><div class="sec-title">Hábitos & Descanso</div><div class="sec-sub" id="h-sub">0 días registrados</div></div>
+      <button class="btn" onclick="tog('h-form')">+ Registrar</button>
+    </div>
+
+    <div class="panel card" id="h-form">
+      <div class="grid2">
+        <div class="field"><label>Fecha</label><input type="date" id="h-date"></div>
+        <div class="field"><label>Horas de sueño</label><input type="number" id="h-sleep" step="0.5" placeholder="7.5"></div>
+        <div class="field"><label>Pasos</label><input type="number" id="h-steps" placeholder="8000"></div>
+      </div>
+      <div class="grid3" style="margin-top:10px">
+        <div class="field">
+          <label>Calidad sueño <span id="sq-e">😐</span></label>
+          <input type="range" min="1" max="5" value="3" id="h-sq" oninput="upE('h-sq','sq-e',['😴','😐','🙂','😊','🌟'])" style="accent-color:var(--acc)">
+        </div>
+        <div class="field">
+          <label>Estrés <span id="st-e">😐</span></label>
+          <input type="range" min="1" max="5" value="3" id="h-st" oninput="upE('h-st','st-e',['😌','🙂','😐','😬','🤯'])" style="accent-color:var(--acc)">
+        </div>
+        <div class="field">
+          <label>Energía <span id="en-e">😐</span></label>
+          <input type="range" min="1" max="5" value="3" id="h-en" oninput="upE('h-en','en-e',['💀','😴','😐','💪','⚡'])" style="accent-color:var(--acc)">
+        </div>
+      </div>
+      <div style="margin-top:10px" class="grid2">
+        <div class="field"><label>SII síntomas hoy</label>
+          <select id="h-sii">
+            <option value="0">Sin síntomas</option>
+            <option value="1">Leves</option>
+            <option value="2">Moderados</option>
+            <option value="3">Fuertes</option>
+          </select>
+        </div>
+        <div class="field"><label>Ciclo menstrual</label>
+          <select id="h-cycle">
+            <option value="">—</option>
+            <option>Menstruación</option>
+            <option>Fase folicular</option>
+            <option>Ovulación</option>
+            <option>Fase lútea</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px" class="field"><label>Notas</label><input id="h-notes" placeholder="Algo que afectó el día..."></div>
+      <div class="btn-row">
+        <button class="btn" onclick="addHabit()">Guardar</button>
+        <button class="btn mut" onclick="tog('h-form')">Cancelar</button>
+      </div>
+    </div>
+
+    <div id="h-list"></div>
+  </div>
+
+  <!-- ══ SEMANA ══ -->
+  <div class="sec" id="s5">
+    <div class="sec-hdr">
+      <div><div class="sec-title">Resumen Semanal</div><div class="sec-sub" id="week-range"></div></div>
+      <div style="display:flex;gap:6px">
+        <button class="btn sm out" onclick="changeWeek(-1)">← Anterior</button>
+        <button class="btn sm out" onclick="changeWeek(1)">Siguiente →</button>
+      </div>
+    </div>
+    <div id="week-content"></div>
+  </div>
+
+</div><!-- /content -->
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// DATA LAYER — localStorage
+// ═══════════════════════════════════════════════════════════
+const KEY = 'fitcoach_danielle';
+let DB = {
+  workouts:[],nutrition:[],measurements:[],habits:[],
+  chatHistory:[],importedHistory:''
+};
+
+function loadDB(){
+  try{
+    const d=localStorage.getItem(KEY);
+    if(d) DB=Object.assign(DB,JSON.parse(d));
+  }catch(e){}
+}
+function saveDB(){
+  try{ localStorage.setItem(KEY,JSON.stringify(DB)); }catch(e){}
+}
+
+// ═══════════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════════
+const today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt=d=>{
+  try{return new Date(d+'T12:00:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});}
+  catch{return d;}
+};
+const weekStart=offset=>{
+  const d=new Date();
+  d.setDate(d.getDate()-d.getDay()+1+(offset*7));
+  return d.toISOString().slice(0,10);
+};
+const weekEnd=offset=>{
+  const d=new Date();
+  d.setDate(d.getDate()-d.getDay()+7+(offset*7));
+  return d.toISOString().slice(0,10);
+};
+
+let weekOffset=0;
+
+function tog(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('on');
+  if(el.classList.contains('on')){
+    const di=el.querySelector('input[type=date]');
+    if(di&&!di.value) di.value=today();
+  }
+}
+function upE(sid,vid,arr){
+  document.getElementById(vid).textContent=arr[parseInt(document.getElementById(sid).value)-1];
+}
+function showTab(i){
+  document.querySelectorAll('.sec').forEach((s,j)=>s.classList.toggle('on',j===i));
+  document.querySelectorAll('.tb').forEach((b,j)=>b.classList.toggle('on',j===i));
+  if(i===5) renderWeek();
+}
+function updateStats(){
+  const upd=(id,val)=>{
+    const el=document.getElementById(id);
+    el.textContent=val;
+    el.classList.toggle('lit',val>0);
+  };
+  upd('sw',DB.workouts.length);
+  upd('sn',DB.nutrition.length);
+  upd('sm',DB.measurements.length);
+  upd('sh',DB.habits.length);
+}
+
+// ═══════════════════════════════════════════════════════════
+// IMPORT HISTORIAL
+// ═══════════════════════════════════════════════════════════
+function saveImport(){
+  DB.importedHistory=document.getElementById('import-txt').value;
+  saveDB();
+  document.getElementById('import-status').textContent='✓ Historial guardado correctamente en tu teléfono';
+  setTimeout(()=>tog('import-panel'),1200);
+}
+function loadImport(){
+  document.getElementById('import-txt').value=DB.importedHistory||'';
+  if(DB.importedHistory) document.getElementById('import-status').textContent='✓ Historial guardado';
+}
+
+// ═══════════════════════════════════════════════════════════
+// COACH IA
+// ═══════════════════════════════════════════════════════════
+const SYSTEM_PROMPT=`Eres un coach experto en recomposición corporal femenina (nutrición + entrenamiento), basado en evidencia científica actual.
+
+PERFIL DE LA USUARIA — DANIELLE:
+- Mujer, ~54–55 kg
+- Objetivo: recomposición corporal
+  → reducir grasa abdominal
+  → aumentar masa muscular en glúteos
+  → físico definido, no voluminoso
+- Historial: años de sedentarismo, retorno reciente al entrenamiento (<2 meses), buena adherencia actual
+- Equipo: Speediance Gym Monster (en casa)
+- Entrenamiento: 4x semana fuerza, 30–40 min, + cardio Zona 2 (bicicleta + caminata)
+- Ejercicios principales: Hip thrust, RDL, Squat, extensión cadera 1 pierna
+- Nutrición: déficit calórico controlado, límite alto ~500–700 kcal, proteína ~80–100g/día
+- NEAT: ~8000 pasos/día
+- Usa Apple Watch (no 100% preciso en fuerza)
+- Tiene SII (considerar digestión)
+- Limitación de equipo: a veces solo puede cambiar ejercicios, no número de series
+
+REGLAS DE CONDUCTA:
+- No des consejos genéricos
+- No asumas que lo está haciendo bien
+- No priorices teoría sobre impacto real
+- No suavices errores — sé preciso y útil
+- Si algo está mal, dilo directamente
+- Analiza SOLO con datos reales registrados, NUNCA inventes ni supongas datos
+- Si no hay datos suficientes sobre algo, dilo claramente
+- Cuando te pregunten acumulados (semana, mes, día específico), calcula con los datos reales
+- Responde en español, directo y sin relleno`;
+
+function buildContext(){
+  const last=(arr,n)=>(arr||[]).slice(0,n);
+  return `
+DATOS REGISTRADOS HOY (${today()}, ${new Date().toLocaleDateString('es-ES',{weekday:'long'})}):
+
+ENTRENAMIENTOS (últimos 15):
+${JSON.stringify(last(DB.workouts,15),null,1)}
+
+NUTRICIÓN (últimos 14 días):
+${JSON.stringify(last(DB.nutrition,14),null,1)}
+
+MEDIDAS (últimas 6):
+${JSON.stringify(last(DB.measurements,6),null,1)}
+
+HÁBITOS (últimos 14 días):
+${JSON.stringify(last(DB.habits,14),null,1)}
+
+${DB.importedHistory?`HISTORIAL PREVIO (ChatGPT):\n${DB.importedHistory.slice(0,3000)}`:''}
+`.trim();
+}
+
+function renderChat(){
+  const area=document.getElementById('chat-area');
+  const empty=document.getElementById('chat-empty');
+  if(!DB.chatHistory.length){
+    area.innerHTML='';
+    area.appendChild(empty);
+    return;
+  }
+  area.innerHTML=DB.chatHistory.map(m=>`
+    <div class="msg ${m.role==='user'?'u':'a'}">
+      <div class="bubble">${esc(m.content)}</div>
+    </div>`).join('');
+  area.scrollTop=area.scrollHeight;
+}
+
+function clearChat(){
+  if(!confirm('¿Borrar historial del chat?')) return;
+  DB.chatHistory=[];
+  saveDB();
+  renderChat();
+}
+
+async function sendMsg(){
+  const inp=document.getElementById('chat-inp');
+  const text=inp.value.trim();
+  if(!text) return;
+  inp.value='';
+
+  DB.chatHistory.push({role:'user',content:text});
+  renderChat();
+
+  // Loading bubble
+  const loadEl=document.createElement('div');
+  loadEl.className='msg a';
+  loadEl.innerHTML='<div class="bubble" style="color:var(--mut)">✦ Analizando tus datos...</div>';
+  document.getElementById('chat-area').appendChild(loadEl);
+  document.getElementById('chat-area').scrollTop=99999;
+
+  const context=buildContext();
+  const fullSystem=SYSTEM_PROMPT+'\n\n'+context;
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:fullSystem,
+        messages:DB.chatHistory.map(m=>({role:m.role,content:m.content}))
+      })
+    });
+    const data=await res.json();
+    const reply=(data.content||[]).map(b=>b.text||'').join('')||'Sin respuesta del servidor.';
+    loadEl.remove();
+    DB.chatHistory.push({role:'assistant',content:reply});
+    saveDB();
+    renderChat();
+  }catch(e){
+    loadEl.remove();
+    DB.chatHistory.push({role:'assistant',content:'⚠️ Error de conexión. Verifica internet e intenta de nuevo.'});
+    renderChat();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// WORKOUTS
+// ═══════════════════════════════════════════════════════════
+function addWorkout(){
+  const type=document.getElementById('w-type').value;
+  const w={
+    id:Date.now(),
+    date:document.getElementById('w-date').value||today(),
+    type,
+    duration:document.getElementById('w-dur').value,
+    volume:document.getElementById('w-vol').value,
+    fc:document.getElementById('w-fc').value,
+    fcmax:document.getElementById('w-fcmax').value,
+    rpe:document.getElementById('w-rpe').value,
+    exercises:document.getElementById('w-exer').value,
+    notes:document.getElementById('w-notes').value
+  };
+  DB.workouts.unshift(w);
+  saveDB();
+  // reset
+  ['w-dur','w-vol','w-fc','w-fcmax','w-exer','w-notes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('w-rpe').value=5;
+  document.getElementById('w-rpe-v').textContent='5/10';
+  tog('w-form');
+  renderWorkouts();
+  updateStats();
+}
+
+function delWorkout(id){
+  DB.workouts=DB.workouts.filter(w=>w.id!==id);
+  saveDB(); renderWorkouts(); updateStats();
+}
+
+function renderWorkouts(){
+  document.getElementById('w-sub').textContent=DB.workouts.length+' sesiones registradas';
+  const list=document.getElementById('w-list');
+  if(!DB.workouts.length){
+    list.innerHTML='<div class="empty"><div class="empty-ico">💪</div>Sin sesiones registradas aún</div>';
+    return;
+  }
+  list.innerHTML=DB.workouts.map(w=>`
+    <div class="entry">
+      <div class="entry-hdr">
+        <div>
+          <div class="meta">
+            <span class="badge" style="background:#c8f54222;color:var(--acc);border:1px solid #c8f54244">${esc(w.type)}</span>
+            ${w.duration?`<span class="badge" style="background:#4da6ff22;color:var(--blu);border:1px solid #4da6ff33">${esc(w.duration)} min</span>`:''}
+            ${w.volume?`<span class="badge" style="background:#ff9f4322;color:var(--ora);border:1px solid #ff9f4333">${parseInt(w.volume).toLocaleString()} kg</span>`:''}
+            ${w.rpe?`<span style="font-size:12px;color:var(--mut)">RPE ${esc(w.rpe)}/10</span>`:''}
+          </div>
+          <div class="entry-date">${fmt(w.date)}${w.fc?` · FC ${esc(w.fc)} bpm`:''}</div>
+        </div>
+        <button class="del" onclick="delWorkout(${w.id})">✕</button>
+      </div>
+      ${w.exercises?`<div class="entry-text">${esc(w.exercises)}</div>`:''}
+      ${w.notes?`<div class="entry-note">${esc(w.notes)}</div>`:''}
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+// NUTRITION
+// ═══════════════════════════════════════════════════════════
+function addNutrition(){
+  const cal=document.getElementById('n-cal').value;
+  const prot=document.getElementById('n-prot').value;
+  if(!cal&&!prot){alert('Ingresa al menos calorías o proteína');return;}
+  DB.nutrition.unshift({
+    id:Date.now(),
+    date:document.getElementById('n-date').value||today(),
+    calories:cal,protein:prot,
+    carbs:document.getElementById('n-carb').value,
+    fat:document.getElementById('n-fat').value,
+    water:document.getElementById('n-water').value,
+    meals:document.getElementById('n-meals').value,
+    notes:document.getElementById('n-notes').value
+  });
+  saveDB();
+  ['n-cal','n-prot','n-carb','n-fat','n-water','n-meals','n-notes'].forEach(id=>document.getElementById(id).value='');
+  tog('n-form');
+  renderNutrition();
+  updateStats();
+}
+
+function delNutrition(id){
+  DB.nutrition=DB.nutrition.filter(n=>n.id!==id);
+  saveDB(); renderNutrition(); updateStats();
+}
+
+function renderNutrition(){
+  document.getElementById('n-sub').textContent=DB.nutrition.length+' días registrados';
+  const list=document.getElementById('n-list');
+  if(!DB.nutrition.length){
+    list.innerHTML='<div class="empty"><div class="empty-ico">🥗</div>Sin registros de nutrición aún</div>';
+    return;
+  }
+  list.innerHTML=DB.nutrition.map(n=>`
+    <div class="entry">
+      <div class="entry-hdr">
+        <span class="entry-date">${fmt(n.date)}</span>
+        <button class="del" onclick="delNutrition(${n.id})">✕</button>
+      </div>
+      <div class="macro-row">
+        ${n.calories?`<div class="macro"><div class="macro-v" style="color:var(--acc)">${esc(n.calories)}</div><div class="macro-l">kcal</div></div>`:''}
+        ${n.protein?`<div class="macro"><div class="macro-v" style="color:var(--blu)">${esc(n.protein)}g</div><div class="macro-l">prot</div></div>`:''}
+        ${n.carbs?`<div class="macro"><div class="macro-v" style="color:var(--ora)">${esc(n.carbs)}g</div><div class="macro-l">carbs</div></div>`:''}
+        ${n.fat?`<div class="macro"><div class="macro-v" style="color:var(--red)">${esc(n.fat)}g</div><div class="macro-l">grasa</div></div>`:''}
+        ${n.water?`<div class="macro"><div class="macro-v" style="color:#4dd8e8">${esc(n.water)}L</div><div class="macro-l">agua</div></div>`:''}
+      </div>
+      ${n.meals?`<div class="entry-note" style="margin-top:8px;font-style:normal;font-size:12px;white-space:pre-line">${esc(n.meals)}</div>`:''}
+      ${n.notes?`<div class="entry-note">${esc(n.notes)}</div>`:''}
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+// MEASUREMENTS
+// ═══════════════════════════════════════════════════════════
+function addMeasurement(){
+  const w=document.getElementById('m-w').value;
+  const bf=document.getElementById('m-bf').value;
+  if(!w&&!bf){alert('Ingresa al menos peso o % grasa');return;}
+  DB.measurements.unshift({
+    id:Date.now(),
+    date:document.getElementById('m-date').value||today(),
+    weight:w,bodyFat:bf,
+    waist:document.getElementById('m-wai').value,
+    abdomen:document.getElementById('m-abd').value,
+    hip:document.getElementById('m-hip').value,
+    glute:document.getElementById('m-glu').value,
+    thigh:document.getElementById('m-thi').value,
+    arm:document.getElementById('m-arm').value,
+    notes:document.getElementById('m-notes').value
+  });
+  saveDB();
+  ['m-w','m-bf','m-wai','m-abd','m-hip','m-glu','m-thi','m-arm','m-notes'].forEach(id=>document.getElementById(id).value='');
+  tog('m-form');
+  renderMeasurements();
+  updateStats();
+}
+
+function delMeasurement(id){
+  DB.measurements=DB.measurements.filter(m=>m.id!==id);
+  saveDB(); renderMeasurements(); updateStats();
+}
+
+function renderMeasurements(){
+  document.getElementById('m-sub').textContent=DB.measurements.length+' registros';
+  const latestEl=document.getElementById('m-latest');
+  const list=document.getElementById('m-list');
+  if(!DB.measurements.length){
+    latestEl.innerHTML='';
+    list.innerHTML='<div class="empty"><div class="empty-ico">📏</div>Sin medidas registradas aún</div>';
+    return;
+  }
+  const cur=DB.measurements[0];
+  const prev=DB.measurements[1];
+  const diff=(key)=>{
+    if(!prev||!cur[key]||!prev[key]) return '';
+    const d=(parseFloat(cur[key])-parseFloat(prev[key])).toFixed(1);
+    const up=parseFloat(d)>0;
+    const color=(key==='weight'||key==='waist'||key==='abdomen')?(up?'var(--red)':'var(--acc)'):'var(--mut)';
+    return `<div class="mdiff" style="color:${color}">${up?'+':''}${d}</div>`;
+  };
+  const fields=[
+    {k:'weight',l:'Peso',u:'kg'},{k:'bodyFat',l:'% Grasa',u:'%'},
+    {k:'waist',l:'Cintura',u:'cm'},{k:'abdomen',l:'Abdomen',u:'cm'},
+    {k:'hip',l:'Cadera',u:'cm'},{k:'glute',l:'Glúteo',u:'cm'},
+    {k:'thigh',l:'Muslo',u:'cm'},{k:'arm',l:'Brazo',u:'cm'}
+  ].filter(f=>cur[f.k]);
+
+  latestEl.innerHTML=`<div class="week-card" style="margin-bottom:10px">
+    <div class="week-title">ÚLTIMA MEDICIÓN — ${fmt(cur.date)}</div>
+    <div class="mgrid">
+      ${fields.map(({k,l,u})=>`
+        <div class="mitem">
+          <div class="mval">${esc(cur[k])}<span class="munit">${u}</span></div>
+          <div style="font-size:10px;color:var(--mut)">${l}</div>
+          ${diff(k)}
+        </div>`).join('')}
+    </div>
+    ${cur.notes?`<div class="entry-note" style="margin-top:10px">${esc(cur.notes)}</div>`:''}
+  </div>`;
+
+  list.innerHTML=DB.measurements.slice(1).map(m=>`
+    <div class="entry" style="opacity:.65">
+      <div class="entry-hdr">
+        <span class="entry-date">${fmt(m.date)}</span>
+        <button class="del" onclick="delMeasurement(${m.id})">✕</button>
+      </div>
+      <div class="hrow" style="font-size:12px">
+        ${m.weight?`<span>⚖️ ${esc(m.weight)}kg</span>`:''}
+        ${m.bodyFat?`<span>📊 ${esc(m.bodyFat)}%</span>`:''}
+        ${m.waist?`<span>📏 cin ${esc(m.waist)}cm</span>`:''}
+        ${m.abdomen?`<span>🫃 abd ${esc(m.abdomen)}cm</span>`:''}
+        ${m.glute?`<span>🍑 glú ${esc(m.glute)}cm</span>`:''}
+      </div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+// HABITS
+// ═══════════════════════════════════════════════════════════
+function addHabit(){
+  const sl=document.getElementById('h-sleep').value;
+  const st=document.getElementById('h-steps').value;
+  if(!sl&&!st){alert('Ingresa al menos sueño o pasos');return;}
+  DB.habits.unshift({
+    id:Date.now(),
+    date:document.getElementById('h-date').value||today(),
+    sleep:sl,steps:st,
+    sleepQ:document.getElementById('h-sq').value,
+    stress:document.getElementById('h-st').value,
+    energy:document.getElementById('h-en').value,
+    sii:document.getElementById('h-sii').value,
+    cycle:document.getElementById('h-cycle').value,
+    notes:document.getElementById('h-notes').value
+  });
+  saveDB();
+  ['h-sleep','h-steps','h-notes'].forEach(id=>document.getElementById(id).value='');
+  ['h-sq','h-st','h-en'].forEach(id=>document.getElementById(id).value=3);
+  document.getElementById('h-sii').value=0;
+  document.getElementById('h-cycle').value='';
+  ['sq-e','st-e','en-e'].forEach(id=>document.getElementById(id).textContent='😐');
+  tog('h-form');
+  renderHabits();
+  updateStats();
+}
+
+function delHabit(id){
+  DB.habits=DB.habits.filter(h=>h.id!==id);
+  saveDB(); renderHabits(); updateStats();
+}
+
+const SII_LABELS=['Sin síntomas','Leves','Moderados','Fuertes'];
+
+function renderHabits(){
+  document.getElementById('h-sub').textContent=DB.habits.length+' días registrados';
+  const list=document.getElementById('h-list');
+  if(!DB.habits.length){
+    list.innerHTML='<div class="empty"><div class="empty-ico">🌙</div>Sin hábitos registrados aún</div>';
+    return;
+  }
+  list.innerHTML=DB.habits.map(h=>`
+    <div class="entry">
+      <div class="entry-hdr">
+        <span class="entry-date">${fmt(h.date)}${h.cycle?` · ${esc(h.cycle)}`:''}</span>
+        <button class="del" onclick="delHabit(${h.id})">✕</button>
+      </div>
+      <div class="hrow">
+        ${h.sleep?`<span>🌙 <strong>${esc(h.sleep)}h</strong></span>`:''}
+        ${h.steps?`<span>👟 <strong>${parseInt(h.steps).toLocaleString()}</strong></span>`:''}
+        ${h.sleepQ?`<span>⭐ <strong>${esc(h.sleepQ)}/5</strong> cal.</span>`:''}
+        ${h.energy?`<span>⚡ <strong>${esc(h.energy)}/5</strong> energ.</span>`:''}
+        ${h.stress?`<span>🧠 <strong>${esc(h.stress)}/5</strong> estrés</span>`:''}
+        ${h.sii&&h.sii!='0'?`<span>🫁 SII: ${SII_LABELS[parseInt(h.sii)]}</span>`:''}
+      </div>
+      ${h.notes?`<div class="entry-note">${esc(h.notes)}</div>`:''}
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+// WEEKLY SUMMARY
+// ═══════════════════════════════════════════════════════════
+function changeWeek(dir){
+  weekOffset+=dir;
+  renderWeek();
+}
+
+function renderWeek(){
+  const ws=weekStart(weekOffset);
+  const we=weekEnd(weekOffset);
+  const inRange=(d)=>d>=ws&&d<=we;
+
+  const wk=DB.workouts.filter(w=>inRange(w.date));
+  const nk=DB.nutrition.filter(n=>inRange(n.date));
+  const hk=DB.habits.filter(h=>inRange(h.date));
+
+  const sum=(arr,key)=>arr.reduce((a,b)=>a+(parseFloat(b[key])||0),0);
+  const avg=(arr,key)=>{const f=arr.filter(x=>x[key]);return f.length?(sum(f,key)/f.length).toFixed(1):'-';};
+
+  const totalVol=wk.reduce((a,b)=>a+(parseInt(b.volume)||0),0);
+  const totalDur=wk.reduce((a,b)=>a+(parseInt(b.duration)||0),0);
+  const avgCal=nk.length?(sum(nk,'calories')/nk.length).toFixed(0):'-';
+  const avgProt=nk.length?(sum(nk,'protein')/nk.length).toFixed(1):'-';
+  const avgSleep=avg(hk,'sleep');
+  const avgSteps=hk.length?(sum(hk,'steps')/hk.length).toFixed(0):'-';
+
+  const wsFmt=new Date(ws+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+  const weFmt=new Date(we+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+  document.getElementById('week-range').textContent=`${wsFmt} — ${weFmt}`;
+
+  const daysOfWeek=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+  const wDates=[];
+  for(let i=0;i<7;i++){
+    const d=new Date(ws+'T12:00:00');
+    d.setDate(d.getDate()+i);
+    wDates.push(d.toISOString().slice(0,10));
+  }
+
+  const dayDots=daysOfWeek.map((day,i)=>{
+    const date=wDates[i];
+    const hasW=DB.workouts.some(w=>w.date===date);
+    const hasN=DB.nutrition.some(n=>n.date===date);
+    const hasH=DB.habits.some(h=>h.date===date);
+    return `<div style="text-align:center">
+      <div style="font-size:10px;color:var(--mut);margin-bottom:4px">${day}</div>
+      <div style="display:flex;flex-direction:column;gap:2px;align-items:center">
+        <div style="width:8px;height:8px;border-radius:50%;background:${hasW?'var(--acc)':'var(--bor)'}"></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:${hasN?'var(--blu)':'var(--bor)'}"></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:${hasH?'var(--ora)':'var(--bor)'}"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('week-content').innerHTML=`
+    <div class="week-card">
+      <div class="week-title">ACTIVIDAD SEMANAL</div>
+      <div style="display:flex;justify-content:space-around;margin-bottom:8px">${dayDots}</div>
+      <div style="display:flex;gap:12px;font-size:10px;color:var(--mut);justify-content:center">
+        <span>🟢 Entreno</span><span>🔵 Nutrición</span><span>🟠 Hábitos</span>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-title">ENTRENOS — ${wk.length} sesiones</div>
+      <div class="week-grid">
+        <div class="week-item"><div class="week-val">${wk.length}</div><div class="week-lbl">sesiones</div></div>
+        <div class="week-item"><div class="week-val">${totalDur}</div><div class="week-lbl">min totales</div></div>
+        <div class="week-item"><div class="week-val">${totalVol>0?totalVol.toLocaleString():'-'}</div><div class="week-lbl">kg volumen</div></div>
+        <div class="week-item"><div class="week-val">${avg(wk,'fc')}</div><div class="week-lbl">FC prom</div></div>
+      </div>
+      ${wk.length>0?`<div style="margin-top:10px;font-size:12px;color:var(--mut)">${wk.map(w=>`<div style="padding:4px 0;border-bottom:1px solid var(--bor)">• ${fmt(w.date)} — ${esc(w.type)}${w.duration?' ('+esc(w.duration)+' min)':''}</div>`).join('')}</div>`:''}
+    </div>
+
+    <div class="week-card">
+      <div class="week-title">NUTRICIÓN — ${nk.length} días registrados</div>
+      <div class="week-grid">
+        <div class="week-item"><div class="week-val">${avgCal}</div><div class="week-lbl">kcal/día prom</div></div>
+        <div class="week-item"><div class="week-val">${avgProt}</div><div class="week-lbl">g proteína/día</div></div>
+        <div class="week-item"><div class="week-val">${nk.length>0?sum(nk,'calories').toFixed(0):'-'}</div><div class="week-lbl">kcal totales</div></div>
+        <div class="week-item"><div class="week-val">${avg(nk,'water')}</div><div class="week-lbl">L agua/día</div></div>
+      </div>
+    </div>
+
+    <div class="week-card">
+      <div class="week-title">HÁBITOS — ${hk.length} días registrados</div>
+      <div class="week-grid">
+        <div class="week-item"><div class="week-val">${avgSleep}</div><div class="week-lbl">h sueño/día</div></div>
+        <div class="week-item"><div class="week-val">${avgSteps?parseInt(avgSteps).toLocaleString():'-'}</div><div class="week-lbl">pasos/día prom</div></div>
+        <div class="week-item"><div class="week-val">${avg(hk,'energy')}</div><div class="week-lbl">energía prom</div></div>
+        <div class="week-item"><div class="week-val">${avg(hk,'stress')}</div><div class="week-lbl">estrés prom</div></div>
+      </div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+loadDB();
+loadImport();
+renderChat();
+renderWorkouts();
+renderNutrition();
+renderMeasurements();
+renderHabits();
+updateStats();
+</script>
+</body>
+</html>
