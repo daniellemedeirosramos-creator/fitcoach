@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>FitCoach — Danielle</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#0a0a0f;color:#f0f0f8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh}
+:root{--acc:#c8f542;--sur:#111118;--card:#16161f;--bor:#22222e;--mut:#6b6b80;--red:#ff4d6d;--blu:#4da6ff;--ora:#ff9f43;--grn:#4ade80;--pur:#a78bfa}
+.hdr{background:var(--sur);border-bottom:1px solid var(--bor);padding:12px 16px;position:sticky;top:0;z-index:100}
+.hdr-inner{max-width:680px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:900;letter-spacing:-0.5px}.logo span{color:var(--acc)}
+.logo-sub{font-size:9px;color:var(--mut);letter-spacing:2px;margin-top:1px}
+.stats{background:var(--sur);border-bottom:1px solid var(--bor)}
+.stats-inner{max-width:680px;margin:0 auto;display:flex}
+.stat{flex:1;text-align:center;padding:8px 4px}
+.stat-n{font-size:16px;font-weight:900;color:var(--mut);transition:color .2s}.stat-n.lit{color:var(--acc)}
+.stat-l{font-size:9px;color:var(--mut)}
+.tabs{background:var(--sur);border-bottom:1px solid var(--bor);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabs-inner{max-width:680px;margin:0 auto;display:flex;min-width:max-content;width:100%}
+.tb{flex:1;min-width:58px;padding:11px 3px;background:none;border:none;border-bottom:2px solid transparent;color:var(--mut);cursor:pointer;font-size:10px;font-weight:500;font-family:inherit;white-space:nowrap;transition:all .15s}
+.tb.on{border-bottom-color:var(--acc);color:var(--acc);font-weight:800}
+.content{max-width:680px;margin:0 auto;padding:16px 14px 100px}
+.sec{display:none}.sec.on{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--bor);border-radius:14px;padding:16px}
+.card.grn{border-color:#4ade8044}.card.acc{border-color:#c8f54244}.card.pur{border-color:#a78bfa44}.card.ora{border-color:#ff9f4344}
+.sec-hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.sec-title{font-size:18px;font-weight:900}.sec-sub{font-size:11px;color:var(--mut);margin-top:2px}
+.btn{background:var(--acc);color:#0a0a0f;border:2px solid var(--acc);border-radius:10px;padding:10px 18px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn:active{opacity:.7}.btn.out{background:transparent;color:var(--acc)}.btn.sm{padding:6px 11px;font-size:12px}
+.btn.red{background:transparent;color:var(--red);border-color:var(--red)}
+.btn.blu{background:transparent;color:var(--blu);border-color:var(--blu)}
+.btn.mut{background:transparent;color:var(--mut);border-color:var(--mut)}
+.btn.grn{background:transparent;color:var(--grn);border-color:var(--grn)}
+.btn.pur{background:transparent;color:var(--pur);border-color:var(--pur)}
+.btn.ora{background:transparent;color:var(--ora);border-color:var(--ora)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:10px;color:var(--mut);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+input,select,textarea{background:var(--sur);border:1px solid var(--bor);border-radius:10px;padding:10px 12px;color:#f0f0f8;font-size:14px;font-family:inherit;outline:none;width:100%;-webkit-appearance:none}
+input[type=range]{padding:6px 0;border:none;background:transparent;-webkit-appearance:auto}
+input[type=file]{display:none}
+textarea{resize:vertical;min-height:72px}
+select option{background:var(--card)}
+.btn-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.badge{display:inline-block;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700}
+.entry{background:var(--card);border:1px solid var(--bor);border-radius:12px;padding:14px}
+.entry-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.entry-date{font-size:11px;color:var(--mut)}
+.del{background:none;border:none;color:var(--mut);cursor:pointer;font-size:16px;padding:2px 4px}
+.del:active{color:var(--red)}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.entry-text{font-size:13px;white-space:pre-line;line-height:1.5}
+.entry-note{font-size:12px;color:var(--mut);font-style:italic;margin-top:6px}
+.macro-row{display:flex;gap:12px;flex-wrap:wrap}
+.macro{text-align:center}.macro-v{font-weight:800;font-size:18px}.macro-l{font-size:10px;color:var(--mut)}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+.mitem{text-align:center}.mval{font-weight:800;font-size:18px}.munit{font-size:10px;color:var(--mut)}.mdiff{font-size:10px;margin-top:1px}
+.chat-area{min-height:200px;max-height:400px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.msg{display:flex}.msg.u{justify-content:flex-end}
+.bubble{max-width:85%;padding:9px 13px;font-size:13px;line-height:1.55;white-space:pre-wrap;border-radius:14px}
+.msg.u .bubble{background:var(--acc);color:#0a0a0f;border-radius:14px 14px 4px 14px}
+.msg.a .bubble{background:var(--sur);color:#f0f0f8;border:1px solid var(--bor);border-radius:14px 14px 14px 4px}
+.chat-row{display:flex;gap:8px;margin-top:8px}
+.chat-inp{flex:1;background:var(--sur);border:1px solid var(--bor);border-radius:12px;padding:12px 14px;color:#f0f0f8;font-size:14px;font-family:inherit;outline:none}
+.empty{text-align:center;color:var(--mut);padding:32px 10px}
+.empty-ico{font-size:34px;margin-bottom:10px}
+.panel{display:none}.panel.on{display:block}
+.hrow{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+.wcard{background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:16px;margin-bottom:10px}
+.wtitle{font-size:11px;color:var(--acc);font-weight:700;letter-spacing:1px;margin-bottom:12px}
+.wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.witem{text-align:center}.wval{font-size:22px;font-weight:900;color:var(--acc)}.wlbl{font-size:10px;color:var(--mut);margin-top:2px}
+.img-zone{border:2px dashed var(--bor);border-radius:14px;padding:22px 16px;text-align:center;cursor:pointer}
+.img-zone.has-img{border-color:var(--acc);border-style:solid}
+.img-zone-ico{font-size:30px;margin-bottom:8px}.img-zone-txt{font-size:13px;color:var(--mut)}.img-zone-sub{font-size:11px;color:var(--mut);margin-top:3px}
+.img-preview{width:100%;max-height:180px;object-fit:contain;border-radius:10px;margin-top:10px;display:none}.img-preview.on{display:block}
+.scan-result{background:var(--sur);border:1px solid var(--acc);border-radius:12px;padding:14px;margin-top:10px;display:none}.scan-result.on{display:block}
+.scan-label{font-size:10px;color:var(--acc);font-weight:700;letter-spacing:1px;margin-bottom:8px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--bor);border-top-color:var(--acc);border-radius:50%;animation:sp .7s linear infinite;vertical-align:middle;margin-right:5px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.quick-btns{display:flex;gap:8px;flex-wrap:wrap}
+.qbtn{background:var(--sur);border:1px solid var(--bor);border-radius:20px;padding:7px 14px;font-size:12px;color:var(--mut);cursor:pointer;font-family:inherit;white-space:nowrap}
+.qbtn:active{border-color:var(--acc);color:var(--acc)}
+.progress-bar{height:8px;border-radius:4px;background:var(--bor);overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;border-radius:4px;transition:width .3s}
+.neat-steps{font-size:32px;font-weight:900;color:var(--acc);text-align:center}
+.neat-meta{font-size:11px;color:var(--mut);text-align:center;margin-top:4px}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bor);border-radius:4px}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-inner">
+    <div><div class="logo"><span>FIT</span>COACH</div><div class="logo-sub">RECOMPOSICIÓN CORPORAL</div></div>
+    <div style="font-size:13px;color:var(--acc);font-weight:700">Danielle 💪</div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-l">💪 Entrenos</div><div class="stat-n" id="sw">0</div></div>
+    <div class="stat"><div class="stat-l">🔥 Déficit hoy</div><div class="stat-n" id="sd">—</div></div>
+    <div class="stat"><div class="stat-l">👟 Pasos hoy</div><div class="stat-n" id="sp">—</div></div>
+    <div class="stat"><div class="stat-l">🥗 Nutrición</div><div class="stat-n" id="sn">0</div></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tabs-inner">
+    <button class="tb on" onclick="showTab(0)">🤖 Coach</button>
+    <button class="tb" onclick="showTab(1)">💪 Entrenos</button>
+    <button class="tb" onclick="showTab(2)">🥗 Nutrición</button>
+    <button class="tb" onclick="showTab(3)">🔥 Déficit</button>
+    <button class="tb" onclick="showTab(4)">👟 NEAT</button>
+    <button class="tb" onclick="showTab(5)">📏 Medidas</button>
+    <button class="tb" onclick="showTab(6)">📊 Semana</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══ COACH ══ -->
+<div class="sec on" id="s0">
+  <div class="sec-hdr">
+    <div><div class="sec-title">Coach IA</div><div class="sec-sub">Tu coach integral diario</div></div>
+    <div style="display:flex;gap:6px">
+      <button class="btn sm blu" onclick="tog('import-panel')">📋 Historial</button>
+      <button class="btn sm red" onclick="clearChat()">🗑</button>
+    </div>
+  </div>
+
+  <div>
+    <div style="font-size:10px;color:var(--mut);font-weight:700;letter-spacing:1px;margin-bottom:8px">ENTRENAMIENTO</div>
+    <div class="quick-btns">
+      <button class="qbtn" onclick="tog('prescan-panel')">📸 Optimizar plan Speediance</button>
+      <button class="qbtn" onclick="quickAsk('Planifícame el programa de entrenamiento para esta semana completa. Necesito las series, ejercicios y cargas para configurar Speediance. Basa el volumen en evidencia científica para recomposición corporal femenina — prioriza los grupos musculares más importantes científicamente.')">📋 Planificar semana</button>
+      <button class="qbtn" onclick="quickAsk('Según mi historial de entrenamiento, ¿qué debo entrenar hoy y cómo debo ajustar la carga o series respecto a la última sesión?')">🏋️ Qué hacer hoy</button>
+      <button class="qbtn" onclick="quickAsk('Analiza mi progresión de los últimos entrenos. ¿Estoy progresando bien o hay algo que ajustar? Dame análisis crítico.')">📈 Análisis progresión</button>
+    </div>
+  </div>
+
+  <div>
+    <div style="font-size:10px;color:var(--mut);font-weight:700;letter-spacing:1px;margin-bottom:8px">NUTRICIÓN</div>
+    <div class="quick-btns">
+      <button class="qbtn" onclick="tog('menu-scan-panel')">📸 Elegir en menú restaurante</button>
+      <button class="qbtn" onclick="tog('ingredients-panel')">🥘 Qué cocino con lo que tengo</button>
+      <button class="qbtn" onclick="quickAsk('Sugiere un plan de comidas completo para hoy. Ingredientes disponibles en Chile, compatible con SII (bajo en FODMAPs), que llegue a mi objetivo de proteína. Incluye cantidades y macros de cada comida.')">🍽️ Plan comidas hoy</button>
+      <button class="qbtn" onclick="quickAsk('Dame una receta alta en proteína, práctica, con ingredientes fáciles de encontrar en Chile, compatible con SII. Incluye macros aproximados y pasos de preparación.')">👩‍🍳 Receta proteica</button>
+      <button class="qbtn" onclick="quickAsk('Revisa mi nutrición de esta semana. ¿Estoy en déficit real? ¿La proteína es suficiente? ¿Qué debo corregir?')">🔍 Revisar déficit</button>
+    </div>
+  </div>
+
+  <div>
+    <div style="font-size:10px;color:var(--mut);font-weight:700;letter-spacing:1px;margin-bottom:8px">PROGRESO</div>
+    <div class="quick-btns">
+      <button class="qbtn" onclick="quickAsk('Dame un análisis completo de esta semana: entrenamiento, nutrición, déficit calórico, NEAT y pasos. ¿Voy bien para recomposición o hay algo crítico que corregir?')">📊 Resumen semanal</button>
+      <button class="qbtn" onclick="quickAsk('¿Cómo están mis medidas y peso? ¿Los cambios son consistentes con recomposición corporal o hay algo que ajustar?')">📏 Revisar medidas</button>
+      <button class="qbtn" onclick="quickAsk('¿Mis pasos y NEAT de esta semana son suficientes para apoyar la pérdida de grasa? ¿Qué impacto tienen en mi déficit real?')">👟 Revisar NEAT</button>
+    </div>
+  </div>
+
+  <!-- MENU FOTO -->
+  <div class="panel" id="menu-scan-panel">
+    <div class="card pur">
+      <div style="font-size:13px;font-weight:700;margin-bottom:4px">📸 Foto del menú del restaurante</div>
+      <div style="font-size:12px;color:var(--mut);margin-bottom:12px">El coach analiza el menú y te dice qué pedir según tus objetivos, proteína y restricciones SII</div>
+      <div class="img-zone" id="menu-img-zone" onclick="document.getElementById('menu-img-input').click()">
+        <input type="file" id="menu-img-input" accept="image/*" onchange="previewImg('menu-img-input','menu-img-preview','menu-img-zone')">
+        <div class="img-zone-ico">🍽️</div>
+        <div class="img-zone-txt">Toca para subir foto del menú</div>
+        <div class="img-zone-sub">Carta completa · menú del día · pizarrón</div>
+        <img class="img-preview" id="menu-img-preview">
+      </div>
+      <div class="scan-result" id="menu-scan-result">
+        <div class="scan-label">✦ RECOMENDACIÓN DEL COACH</div>
+        <div id="menu-scan-data" style="font-size:13px;line-height:1.6;white-space:pre-wrap"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn sm pur" id="menu-scan-btn" onclick="scanMenu()">🔍 Analizar menú</button>
+        <button class="btn sm mut" onclick="tog('menu-scan-panel');resetScan('menu')">Cerrar</button>
+      </div>
+      <div id="menu-scan-status" style="margin-top:8px;font-size:12px;color:var(--acc)"></div>
+    </div>
+  </div>
+
+  <!-- INGREDIENTES -->
+  <div class="panel" id="ingredients-panel">
+    <div class="card ora">
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px">🥘 ¿Qué tengo en casa?</div>
+      <div class="field">
+        <label>Escribe los ingredientes que tienes disponibles</label>
+        <textarea id="ingredients-txt" placeholder="Ej: pollo, arroz, huevos, espinaca, tomate, aceite de oliva, limón..."></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn sm ora" onclick="askIngredients()">🍳 Ver opciones</button>
+        <button class="btn sm mut" onclick="tog('ingredients-panel')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRE-ENTRENO SCAN -->
+  <div class="panel" id="prescan-panel">
+    <div class="card grn">
+      <div style="font-size:13px;font-weight:700;margin-bottom:4px">📸 Optimizar plan de Speediance</div>
+      <div style="font-size:12px;color:var(--mut);margin-bottom:12px">Sube el plan antes de entrenar — el coach te dice si cambiar ejercicios, series o cargas</div>
+      <div class="img-zone" id="pre-img-zone" onclick="document.getElementById('pre-img-input').click()">
+        <input type="file" id="pre-img-input" accept="image/*" onchange="previewImg('pre-img-input','pre-img-preview','pre-img-zone')">
+        <div class="img-zone-ico">📱</div>
+        <div class="img-zone-txt">Toca para subir captura de Speediance</div>
+        <div class="img-zone-sub">El coach optimiza ejercicios, series y cargas</div>
+        <img class="img-preview" id="pre-img-preview">
+      </div>
+      <div class="scan-result" id="pre-scan-result">
+        <div class="scan-label">✦ ANÁLISIS Y OPTIMIZACIÓN PRE-ENTRENO</div>
+        <div id="pre-scan-data" style="font-size:13px;line-height:1.6;white-space:pre-wrap"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn sm grn" id="pre-scan-btn" onclick="scanPreWorkout()">🔍 Optimizar plan</button>
+        <button class="btn sm mut" onclick="tog('prescan-panel');resetScan('pre')">Cerrar</button>
+      </div>
+      <div id="pre-scan-status" style="margin-top:8px;font-size:12px;color:var(--acc)"></div>
+    </div>
+  </div>
+
+  <!-- IMPORT -->
+  <div class="panel" id="import-panel">
+    <div class="card">
+      <div style="font-size:12px;color:var(--mut);margin-bottom:8px">Pega aquí tu historial de ChatGPT. Se guarda solo en tu teléfono.</div>
+      <textarea id="import-txt" placeholder="Pega aquí tu historial anterior..."></textarea>
+      <div class="btn-row">
+        <button class="btn sm" onclick="saveImport()">💾 Guardar</button>
+        <button class="btn sm mut" onclick="tog('import-panel')">Cancelar</button>
+      </div>
+      <div id="import-status" style="margin-top:8px;font-size:12px;color:var(--acc)"></div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:12px">
+    <div class="chat-area" id="chat-area"></div>
+  </div>
+  <div class="chat-row">
+    <input class="chat-inp" id="chat-inp" placeholder="Pregúntame algo..." onkeydown="if(event.key==='Enter'&&!event.shiftKey)sendMsg()">
+    <button class="btn" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<!-- ══ ENTRENOS ══ -->
+<div class="sec" id="s1">
+  <div class="sec-hdr">
+    <div><div class="sec-title">Entrenamientos</div><div class="sec-sub" id="w-sub">0 sesiones</div></div>
+    <div style="display:flex;gap:6px">
+      <button class="btn sm grn" onclick="tog('w-scan')">📸 Foto</button>
+      <button class="btn sm" onclick="tog('w-form')">+ Manual</button>
+    </div>
+  </div>
+  <div class="panel" id="w-scan">
+    <div class="card">
+      <div style="font-size:13px;font-weight:700;margin-bottom:4px">📸 Captura de Speediance o Apple Watch</div>
+      <div style="font-size:12px;color:var(--mut);margin-bottom:12px">Extrae datos automáticamente</div>
+      <div class="img-zone" id="w-img-zone" onclick="document.getElementById('w-img-input').click()">
+        <input type="file" id="w-img-input" accept="image/*" onchange="previewImg('w-img-input','w-img-preview','w-img-zone')">
+        <div class="img-zone-ico">📱</div>
+        <div class="img-zone-txt">Toca para seleccionar captura</div>
+        <div class="img-zone-sub">Speediance · Apple Watch · resumen de entreno</div>
+        <img class="img-preview" id="w-img-preview">
+      </div>
+      <div class="scan-result" id="w-scan-result">
+        <div class="scan-label">✦ DATOS EXTRAÍDOS — revisa y guarda</div>
+        <div id="w-scan-data"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn sm" id="w-scan-btn" onclick="scanWorkout()">🔍 Analizar</button>
+        <button class="btn sm grn" id="w-save-btn" onclick="saveScanWorkout()" style="display:none">💾 Guardar</button>
+        <button class="btn sm mut" onclick="tog('w-scan');resetScan('w')">Cancelar</button>
+      </div>
+      <div id="w-scan-status" style="margin-top:8px;font-size:12px;color:var(--acc)"></div>
+    </div>
+  </div>
+  <div class="panel card" id="w-form">
+    <div class="grid2">
+      <div class="field"><label>Fecha</label><input type="date" id="w-date"></div>
+      <div class="field"><label>Tipo</label>
+        <select id="w-type">
+          <option>Fuerza — Glúteos/Piernas</option><option>Fuerza — Tren superior</option>
+          <option>Fuerza — Full body</option><option>Cardio Zona 2</option>
+          <option>HIIT</option><option>Movilidad</option><option>Mixto</option>
+        </select>
+      </div>
+      <div class="field"><label>Duración (min)</label><input type="number" id="w-dur" placeholder="34"></div>
+      <div class="field"><label>Volumen total (kg)</label><input type="number" id="w-vol" placeholder="3700"></div>
+      <div class="field"><label>FC promedio (bpm)</label><input type="number" id="w-fc" placeholder="110"></div>
+      <div class="field"><label>Kcal quemadas</label><input type="number" id="w-kcal" placeholder="220"></div>
+      <div class="field full"><label>RPE: <span id="w-rpe-v">5/10</span></label>
+        <input type="range" min="1" max="10" value="5" id="w-rpe" oninput="document.getElementById('w-rpe-v').textContent=this.value+'/10'" style="accent-color:var(--acc)">
+      </div>
+      <div class="field full"><label>Ejercicios</label>
+        <textarea id="w-exer" placeholder="Hip thrust 4x12 40kg&#10;RDL 4x10 35kg&#10;Squat 3x10 30kg"></textarea>
+      </div>
+      <div class="field full"><label>Notas</label><input id="w-notes" placeholder="Cómo te sentiste..."></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="addWorkout()">Guardar sesión</button>
+      <button class="btn mut" onclick="tog('w-form')">Cancelar</button>
+    </div>
+  </div>
+  <div id="w-list"></div>
+</div>
+
+<!-- ══ NUTRICIÓN ══ -->
+<div class="sec" id="s2">
+  <div class="sec-hdr">
+    <div><div class="sec-title">Nutrición</div><div class="sec-sub" id="n-sub">0 días</div></div>
+    <div style="display:flex;gap:6px">
+      <button class="btn sm grn" onclick="tog('n-scan')">📸 Foto</button>
+      <button class="btn sm" onclick="tog('n-form')">+ Manual</button>
+    </div>
+  </div>
+  <div class="panel" id="n-scan">
+    <div class="card">
+      <div style="font-size:13px;font-weight:700;margin-bottom:4px">📸 Foto de comida o etiqueta</div>
+      <div class="img-zone" id="n-img-zone" onclick="document.getElementById('n-img-input').click()">
+        <input type="file" id="n-img-input" accept="image/*" onchange="previewImg('n-img-input','n-img-preview','n-img-zone')">
+        <div class="img-zone-ico">🍽️</div>
+        <div class="img-zone-txt">Toca para seleccionar foto</div>
+        <div class="img-zone-sub">Plato · etiqueta nutricional · app de calorías</div>
+        <img class="img-preview" id="n-img-preview">
+      </div>
+      <div class="scan-result" id="n-scan-result">
+        <div class="scan-label">✦ DATOS EXTRAÍDOS</div>
+        <div id="n-scan-data"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn sm" id="n-scan-btn" onclick="scanNutrition()">🔍 Analizar</button>
+        <button class="btn sm grn" id="n-save-btn" onclick="saveScanNutrition()" style="display:none">💾 Guardar</button>
+        <button class="btn sm mut" onclick="tog('n-scan');resetScan('n')">Cancelar</button>
+      </div>
+      <div id="n-scan-status" style="margin-top:8px;font-size:12px;color:var(--acc)"></div>
+    </div>
+  </div>
+  <div class="panel card" id="n-form">
+    <div class="grid2">
+      <div class="field"><label>Fecha</label><input type="date" id="n-date"></div>
+      <div class="field"><label>Calorías (kcal)</label><input type="number" id="n-cal" placeholder="1600"></div>
+      <div class="field"><label>Proteína (g)</label><input type="number" id="n-prot" placeholder="90"></div>
+      <div class="field"><label>Carbohidratos (g)</label><input type="number" id="n-carb" placeholder="160"></div>
+      <div class="field"><label>Grasas (g)</label><input type="number" id="n-fat" placeholder="55"></div>
+      <div class="field"><label>Agua (L)</label><input type="number" id="n-water" step="0.1" placeholder="2.0"></div>
+      <div class="field full"><label>Comidas del día</label>
+        <textarea id="n-meals" placeholder="Desayuno: 2 huevos + pan&#10;Almuerzo: pollo + arroz&#10;Cena: sandwich"></textarea>
+      </div>
+      <div class="field full"><label>Notas</label><input id="n-notes" placeholder="Hambre, saciedad, SII..."></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="addNutrition()">Guardar</button>
+      <button class="btn mut" onclick="tog('n-form')">Cancelar</button>
+    </div>
+  </div>
+  <div id="n-list"></div>
+</div>
+
+<!-- ══ DÉFICIT ══ -->
+<div class="sec" id="s3">
+  <div class="sec-hdr">
+    <div><div class="sec-title">Déficit Calórico</div><div class="sec-sub">Consumido vs. quemado</div></div>
+    <div style="display:flex;gap:6px">
+      <button class="btn sm grn" onclick="tog('aw-scan')">📸 Apple Watch</button>
+      <button class="btn sm" onclick="tog('aw-form')">+ Manual</button>
+    </div>
+  </div>
+  <div class="panel" id="aw-scan">
+    <div class="card">
+      <div style="font-size:13px;font-weight:700;margin-bottom:4px">📸 Resumen Apple Watch</div>
+      <div class="img-zone" id="aw-img-zone" onclick="document.getElementById('aw-img-input').click()">
+        <input type="file" id="aw-img-input" accept="image/*" onchange="previewImg('aw-img-input','aw-img-preview','aw-img-zone')">
+        <div class="img-zone-ico">⌚</div>
+        <div class="img-zone-txt">Toca para subir captura del Apple Watch</div>
+        <div class="img-zone-sub">Anillos · resumen actividad · calorías</div>
+        <img class="img-preview" id="aw-img-preview">
+      </div>
+      <div class="scan-result" id="aw-scan-result">
+        <div class="scan-label">✦ DATOS EXTRAÍDOS</div>
+        <div id="aw-scan-data"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn sm" id="aw-scan-btn" onclick="scanAppleWatch()">🔍 Analizar</button>
+        <button class="btn sm grn" id="aw-save-btn" onclick="saveScanAW()" style="display:none">💾 Guardar</button>
+        <button class="btn sm mut" onclick="tog('aw-scan');resetScan('aw')">Cancelar</button>
+      </div>
+      <div id="aw-scan-status" style="margin-top:8px;font-size:12px;color:var(--acc)"></div>
+    </div>
+  </div>
+  <div class="panel card" id="aw-form">
+    <div class="grid2">
+      <div class="field"><label>Fecha</label><input type="date" id="aw-date"></div>
+      <div class="field"><label>Kcal activas (anillo rojo)</label><input type="number" id="aw-active" placeholder="380"></div>
+      <div class="field"><label>Kcal totales día (TDEE)</label><input type="number" id="aw-total" placeholder="1850"></div>
+      <div class="field"><label>Minutos ejercicio</label><input type="number" id="aw-exmin" placeholder="34"></div>
+      <div class="field"><label>Pasos</label><input type="number" id="aw-steps" placeholder="8200"></div>
+      <div class="field"><label>Kcal entreno (Speediance)</label><input type="number" id="aw-workout" placeholder="220"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="addAW()">Guardar gasto</button>
+      <button class="btn mut" onclick="tog('aw-form')">Cancelar</button>
+    </div>
+  </div>
+  <div id="deficit-dashboard"></div>
+</div>
+
+<!-- ══ NEAT ══ -->
+<div class="sec" id="s4">
+  <div class="sec-hdr">
+    <div><div class="sec-title">NEAT & Pasos</div><div class="sec-sub">Actividad no estructurada — clave para recomposición</div></div>
+    <button class="btn sm" onclick="tog('neat-config')">⚙️ Meta</button>
+  </div>
+
+  <div class="panel card" id="neat-config">
+    <div class="field"><label>Meta diaria de pasos</label>
+      <input type="number" id="neat-goal-input" placeholder="8000">
+    </div>
+    <div class="btn-row">
+      <button class="btn sm" onclick="saveNeatGoal()">Guardar meta</button>
+      <button class="btn sm mut" onclick="tog('neat-config')">Cancelar</button>
+    </div>
+  </div>
+
+  <div id="neat-today"></div>
+
+  <div class="card">
+    <div style="font-size:11px;color:var(--acc);font-weight:700;letter-spacing:1px;margin-bottom:10px">¿POR QUÉ IMPORTAN LOS PASOS?</div>
+    <div style="font-size:13px;color:var(--mut);line-height:1.6">
+      En mujeres, el NEAT (actividad no estructurada como caminar, moverse) puede representar <strong style="color:var(--text)">200–400 kcal/día</strong> adicionales al gasto. Para recomposición corporal, mantener pasos altos es tan importante como el entrenamiento porque:<br><br>
+      → Aumenta el déficit sin estrés adicional al cuerpo<br>
+      → No eleva cortisol como el ejercicio intenso<br>
+      → Mejora la sensibilidad a la insulina<br>
+      → La ciencia indica que 8.000–10.000 pasos/día es óptimo para pérdida de grasa en mujeres
+    </div>
+  </div>
+
+  <div id="neat-history"></div>
+</div>
+
+<!-- ══ MEDIDAS ══ -->
+<div class="sec" id="s5">
+  <div class="sec-hdr">
+    <div><div class="sec-title">Medidas</div><div class="sec-sub" id="m-sub">0 registros</div></div>
+    <button class="btn" onclick="tog('m-form')">+ Registrar</button>
+  </div>
+  <div id="m-latest"></div>
+  <div class="panel card" id="m-form">
+    <div class="grid2">
+      <div class="field"><label>Fecha</label><input type="date" id="m-date"></div>
+      <div class="field"><label>Peso (kg)</label><input type="number" id="m-w" step="0.1" placeholder="54.5"></div>
+      <div class="field"><label>% Grasa corporal</label><input type="number" id="m-bf" step="0.1" placeholder="25"></div>
+      <div class="field"><label>Cintura (cm)</label><input type="number" id="m-wai" placeholder="72"></div>
+      <div class="field"><label>Abdomen (cm)</label><input type="number" id="m-abd" placeholder="80"></div>
+      <div class="field"><label>Cadera (cm)</label><input type="number" id="m-hip" placeholder="95"></div>
+      <div class="field"><label>Glúteo máx (cm)</label><input type="number" id="m-glu" placeholder="98"></div>
+      <div class="field"><label>Muslo (cm)</label><input type="number" id="m-thi" placeholder="55"></div>
+      <div class="field"><label>Brazo (cm)</label><input type="number" id="m-arm" placeholder="28"></div>
+      <div class="field full"><label>Notas</label><input id="m-notes" placeholder="Hora, ciclo, etc."></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="addMeasurement()">Guardar</button>
+      <button class="btn mut" onclick="tog('m-form')">Cancelar</button>
+    </div>
+  </div>
+  <div id="m-list"></div>
+</div>
+
+<!-- ══ SEMANA ══ -->
+<div class="sec" id="s6">
+  <div class="sec-hdr">
+    <div><div class="sec-title">Resumen Semanal</div><div class="sec-sub" id="week-range"></div></div>
+    <div style="display:flex;gap:6px">
+      <button class="btn sm out" onclick="changeWeek(-1)">← Ant</button>
+      <button class="btn sm out" onclick="changeWeek(1)">Sig →</button>
+    </div>
+  </div>
+  <div id="week-content"></div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+const KEY='fitcoach_v5';
+let DB={workouts:[],nutrition:[],measurements:[],habits:[],applewatch:[],chatHistory:[],importedHistory:'',neatGoal:8000};
+let pendingW=null,pendingN=null,pendingAW=null;
+
+function loadDB(){
+  try{const d=localStorage.getItem(KEY);if(d){const p=JSON.parse(d);DB=Object.assign(DB,p);}}catch(e){}
+}
+function saveDB(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+
+const today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});}catch{return d;}};
+let weekOffset=0;
+
+function tog(id){
+  const el=document.getElementById(id);el.classList.toggle('on');
+  if(el.classList.contains('on')){const di=el.querySelector('input[type=date]');if(di&&!di.value)di.value=today();}
+}
+function upE(sid,vid,arr){document.getElementById(vid).textContent=arr[parseInt(document.getElementById(sid).value)-1];}
+function showTab(i){
+  document.querySelectorAll('.sec').forEach((s,j)=>s.classList.toggle('on',j===i));
+  document.querySelectorAll('.tb').forEach((b,j)=>b.classList.toggle('on',j===i));
+  if(i===3)renderDeficit();
+  if(i===4)renderNEAT();
+  if(i===6)renderWeek();
+}
+
+// ── NEAT ──
+function saveNeatGoal(){
+  const v=parseInt(document.getElementById('neat-goal-input').value);
+  if(v>0){DB.neatGoal=v;saveDB();}
+  tog('neat-config');renderNEAT();
+}
+
+function stepsToNeatKcal(steps){
+  // ~0.04 kcal per step average for a ~55kg woman
+  return Math.round((steps||0)*0.04);
+}
+
+function renderNEAT(){
+  const goal=DB.neatGoal||8000;
+  document.getElementById('neat-goal-input').value=goal;
+
+  // Today from apple watch
+  const awToday=(DB.applewatch||[]).find(a=>a.date===today());
+  const stepsToday=parseInt(awToday?.steps||0);
+  const pct=Math.min(100,stepsToday/goal*100);
+  const neatKcal=stepsToNeatKcal(stepsToday);
+  const color=pct>=100?'var(--acc)':pct>=70?'var(--ora)':'var(--red)';
+
+  document.getElementById('neat-today').innerHTML=`
+    <div class="wcard">
+      <div class="wtitle">👟 PASOS HOY — META: ${goal.toLocaleString()}</div>
+      <div class="neat-steps" style="color:${color}">${stepsToday.toLocaleString()}</div>
+      <div class="neat-meta">${pct.toFixed(0)}% de la meta · ~${neatKcal} kcal NEAT estimadas</div>
+      <div class="progress-bar" style="margin-top:10px">
+        <div class="progress-fill" style="width:${pct}%;background:${color}"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--mut);margin-top:4px">
+        <span>0</span><span style="color:${color}">${stepsToday.toLocaleString()}</span><span>${goal.toLocaleString()}</span>
+      </div>
+      ${stepsToday===0?`<div style="font-size:12px;color:var(--mut);text-align:center;margin-top:10px">Registra tu Apple Watch en la pestaña 🔥 Déficit para ver tus pasos</div>`:''}
+    </div>`;
+
+  // History
+  const last14=(DB.applewatch||[]).slice(0,14).filter(a=>a.steps);
+  if(last14.length){
+    const avgSteps=Math.round(last14.reduce((a,b)=>a+(parseInt(b.steps)||0),0)/last14.length);
+    const avgNeat=stepsToNeatKcal(avgSteps);
+    document.getElementById('neat-history').innerHTML=`
+      <div class="wcard">
+        <div class="wtitle">📈 HISTORIAL PASOS — ÚLTIMOS ${last14.length} DÍAS</div>
+        <div class="wgrid" style="margin-bottom:12px">
+          <div class="witem"><div class="wval">${avgSteps.toLocaleString()}</div><div class="wlbl">pasos/día prom</div></div>
+          <div class="witem"><div class="wval" style="color:var(--ora)">~${avgNeat}</div><div class="wlbl">kcal NEAT/día prom</div></div>
+        </div>
+        <div style="display:flex;gap:4px;align-items:flex-end;height:60px">
+          ${last14.reverse().map(a=>{
+            const s=parseInt(a.steps||0);
+            const h=Math.min(100,s/goal*100);
+            const c=h>=100?'var(--acc)':h>=70?'var(--ora)':'var(--red)';
+            return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px">
+              <div style="width:100%;height:${h}%;min-height:3px;background:${c};border-radius:3px 3px 0 0"></div>
+              <div style="font-size:8px;color:var(--mut)">${new Date(a.date+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric'})}</div>
+            </div>`;
+          }).join('')}
+        </div>
+        <div style="margin-top:10px">
+          ${last14.reverse().map(a=>{
+            const s=parseInt(a.steps||0);
+            const pct2=Math.min(100,s/goal*100);
+            const c=pct2>=100?'var(--acc)':pct2>=70?'var(--ora)':'var(--red)';
+            return`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bor);font-size:12px">
+              <span style="color:var(--mut)">${fmt(a.date)}</span>
+              <span style="color:${c};font-weight:700">${s.toLocaleString()} pasos</span>
+              <span style="color:var(--mut)">~${stepsToNeatKcal(s)} kcal</span>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  } else {
+    document.getElementById('neat-history').innerHTML='<div class="empty"><div class="empty-ico">👟</div>Registra tu Apple Watch para ver el historial de pasos</div>';
+  }
+}
+
+// ── DEFICIT ──
+function getDeficitForDate(date){
+  const n=DB.nutrition.find(x=>x.date===date);
+  const aw=(DB.applewatch||[]).find(x=>x.date===date);
+  if(!n||!aw)return null;
+  const consumed=parseFloat(n.calories)||0;
+  const burned=parseFloat(aw.total)||0;
+  if(!consumed||!burned)return null;
+  return{consumed,burned,deficit:burned-consumed,date};
+}
+function getDeficitRange(start,end){
+  const days=[];
+  const d=new Date(start+'T12:00:00');
+  const e=new Date(end+'T12:00:00');
+  while(d<=e){
+    const ds=d.toISOString().slice(0,10);
+    const def=getDeficitForDate(ds);
+    if(def)days.push(def);
+    d.setDate(d.getDate()+1);
+  }
+  return days;
+}
+function defColor(v){return v>=300?'var(--acc)':v>0?'var(--ora)':v<0?'var(--red)':'var(--mut)';}
+function defLabel(v){
+  if(v>=300&&v<=700)return'✅ Rango óptimo para recomposición';
+  if(v>700)return'⚠️ Déficit muy alto — riesgo pérdida muscular';
+  if(v>0&&v<300)return'📉 Déficit bajo — proceso lento';
+  if(v===0)return'➡️ Equilibrio calórico';
+  return'🔴 Superávit — consumiste más de lo que gastaste';
+}
+
+function updateStats(){
+  const u=(id,val,color)=>{const el=document.getElementById(id);el.textContent=val;el.classList.toggle('lit',!!val&&val!=='—');if(color)el.style.color=color;};
+  u('sw',DB.workouts.length);
+  u('sn',DB.nutrition.length);
+  const todayDef=getDeficitForDate(today());
+  if(todayDef){
+    u('sd',(todayDef.deficit>0?'+':'')+Math.round(todayDef.deficit),defColor(todayDef.deficit));
+  } else {u('sd','—');}
+  const awToday=(DB.applewatch||[]).find(a=>a.date===today());
+  if(awToday?.steps){
+    const s=parseInt(awToday.steps);
+    const goal=DB.neatGoal||8000;
+    const c=s>=goal?'var(--acc)':s>=goal*0.7?'var(--ora)':'var(--red)';
+    u('sp',s.toLocaleString(),c);
+  } else {u('sp','—');}
+}
+
+function renderDeficit(){
+  const todayDef=getDeficitForDate(today());
+  const ws=weekStart(0),we=weekEnd(0);
+  const weekDays=getDeficitRange(ws,we);
+  const weekTotal=weekDays.reduce((a,b)=>a+b.deficit,0);
+  const now=new Date();
+  const ms=new Date(now.getFullYear(),now.getMonth(),1).toISOString().slice(0,10);
+  const me=new Date(now.getFullYear(),now.getMonth()+1,0).toISOString().slice(0,10);
+  const monthDays=getDeficitRange(ms,me);
+  const monthTotal=monthDays.reduce((a,b)=>a+b.deficit,0);
+  const last30=[];
+  for(let i=0;i<30;i++){const d=new Date();d.setDate(d.getDate()-i);const ds=d.toISOString().slice(0,10);const def=getDeficitForDate(ds);if(def)last30.push(def);}
+  const noData=`<div style="text-align:center;color:var(--mut);padding:16px;font-size:13px">Necesitas registrar nutrición + Apple Watch para el mismo día</div>`;
+  let html='';
+
+  html+=`<div class="wcard"><div class="wtitle">🔥 DÉFICIT HOY — ${fmt(today())}</div>`;
+  if(todayDef){
+    const pct=Math.min(100,Math.abs(todayDef.deficit)/700*100);
+    html+=`<div class="grid3" style="gap:12px;text-align:center;margin-bottom:12px">
+      <div><div style="font-size:20px;font-weight:900;color:var(--blu)">${Math.round(todayDef.consumed)}</div><div style="font-size:10px;color:var(--mut)">kcal consumidas</div></div>
+      <div><div style="font-size:20px;font-weight:900;color:var(--ora)">${Math.round(todayDef.burned)}</div><div style="font-size:10px;color:var(--mut)">kcal quemadas</div></div>
+      <div><div style="font-size:20px;font-weight:900;color:${defColor(todayDef.deficit)}">${todayDef.deficit>0?'+':''}${Math.round(todayDef.deficit)}</div><div style="font-size:10px;color:var(--mut)">déficit</div></div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${defColor(todayDef.deficit)}"></div></div>
+    <div style="font-size:12px;color:${defColor(todayDef.deficit)};margin-top:8px;text-align:center">${defLabel(todayDef.deficit)}</div>`;
+  } else {html+=noData;}
+  html+=`</div>`;
+
+  html+=`<div class="wcard"><div class="wtitle">📅 DÉFICIT SEMANAL</div>`;
+  if(weekDays.length){
+    html+=`<div class="wgrid" style="margin-bottom:12px">
+      <div class="witem"><div class="wval" style="color:${defColor(weekTotal)}">${weekTotal>0?'+':''}${Math.round(weekTotal)}</div><div class="wlbl">kcal déficit total</div></div>
+      <div class="witem"><div class="wval" style="color:${defColor(weekTotal/weekDays.length)}">${Math.round(weekTotal/weekDays.length)}</div><div class="wlbl">kcal déficit/día prom</div></div>
+      <div class="witem"><div class="wval">${weekDays.length}/7</div><div class="wlbl">días con datos</div></div>
+      <div class="witem"><div class="wval" style="color:var(--acc)">${(weekTotal/7700).toFixed(3)}</div><div class="wlbl">kg grasa est.</div></div>
+    </div>
+    <div style="display:flex;gap:4px;align-items:flex-end;height:50px">
+      ${weekDays.map(d=>{const h=Math.min(100,Math.abs(d.deficit)/700*100);return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px"><div style="width:100%;height:${h}%;min-height:4px;background:${defColor(d.deficit)};border-radius:3px 3px 0 0"></div><div style="font-size:8px;color:var(--mut)">${new Date(d.date+'T12:00:00').toLocaleDateString('es-ES',{weekday:'narrow'})}</div></div>`;}).join('')}
+    </div>`;
+  } else {html+=noData;}
+  html+=`</div>`;
+
+  html+=`<div class="wcard"><div class="wtitle">📆 DÉFICIT MENSUAL</div>`;
+  if(monthDays.length){
+    html+=`<div class="wgrid">
+      <div class="witem"><div class="wval" style="color:${defColor(monthTotal)}">${monthTotal>0?'+':''}${Math.round(monthTotal)}</div><div class="wlbl">kcal déficit total</div></div>
+      <div class="witem"><div class="wval">${monthDays.length}</div><div class="wlbl">días con datos</div></div>
+      <div class="witem"><div class="wval" style="color:${defColor(monthTotal/monthDays.length)}">${Math.round(monthTotal/monthDays.length)}</div><div class="wlbl">déficit/día prom</div></div>
+      <div class="witem"><div class="wval" style="color:var(--acc)">${(monthTotal/7700).toFixed(2)}</div><div class="wlbl">kg grasa est.</div></div>
+    </div>`;
+  } else {html+=noData;}
+  html+=`</div>`;
+
+  if(last30.length){
+    html+=`<div class="wcard"><div class="wtitle">📋 HISTORIAL</div>
+      ${last30.map(d=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--bor);font-size:12px">
+        <span style="color:var(--mut)">${fmt(d.date)}</span>
+        <div style="display:flex;gap:10px">
+          <span style="color:var(--blu)">↓${Math.round(d.consumed)}</span>
+          <span style="color:var(--ora)">↑${Math.round(d.burned)}</span>
+          <span style="font-weight:700;color:${defColor(d.deficit)}">${d.deficit>0?'+':''}${Math.round(d.deficit)}</span>
+        </div>
+      </div>`).join('')}
+    </div>`;
+  }
+  document.getElementById('deficit-dashboard').innerHTML=html;
+}
+
+// ── SYSTEM PROMPT ──
+const SYSTEM=`Eres un coach experto en recomposición corporal femenina, basado en evidencia científica actual. Actúas como coach integral diario — entrenamiento, nutrición, hábitos y estilo de vida.
+
+PERFIL — DANIELLE:
+- Mujer, ~54-55 kg, objetivo: recomposición corporal
+- Reducir grasa abdominal + aumentar masa muscular glúteos + físico definido no voluminoso
+- Sedentarismo previo, menos de 2 meses de retorno al entrenamiento, buena adherencia
+- Equipo: Speediance Gym Monster (casa), frecuencia 4x semana fuerza 30-40 min + cardio Zona 2
+- Ejercicios principales: Hip thrust, RDL, Squat, extensión cadera 1 pierna
+- Actualmente en fase preparación — no está en máxima intensidad aún
+- Limitación Speediance: a veces solo puede cambiar ejercicios, no número de series
+- Nutrición: déficit ~300-500 kcal (máx 700), proteína mínimo 1.6g/kg = ~88-100g/día
+- NEAT: meta configurable de pasos/día — factor crítico para recomposición en mujeres
+- Apple Watch (no 100% preciso en fuerza) — registra kcal activas y gasto total del día
+- SII: evita porotos en exceso, prefiere alimentos poco inflamatorios y bajos en FODMAPs
+- Ingredientes siempre disponibles en Chile
+
+EVIDENCIA CIENTÍFICA — VOLUMEN SEMANAL ÓPTIMO:
+- Glúteos: 12-20 series/semana (prioridad máxima para su objetivo)
+- Cuádriceps: 10-16 series/semana
+- Isquiotibiales: 10-14 series/semana
+- Espalda/dorsales: 10-14 series/semana (importante para postura y metabolismo)
+- Hombros: 8-12 series/semana
+- Pecho: 6-10 series/semana
+- Bíceps/tríceps: 6-10 series/semana
+- Distribución óptima: 4 días/semana con 2 días enfocados en glúteos/piernas y 2 días mixtos
+- Progresión: aumentar carga cuando puede completar el rango alto de reps con buena forma
+- RPE objetivo: 7-8 en sets de trabajo (no al fallo en fase preparación)
+
+REGLAS:
+- No des consejos genéricos ni suavices errores
+- Usa SOLO datos reales registrados, nunca inventes
+- Para déficit: kcal_totales_dia(AW) - kcal_consumidas = déficit real
+- Para planificación semanal: da ejercicios específicos con series/reps/carga sugerida para Speediance
+- Para menú de restaurante: prioriza proteína alta, bajo en grasas saturadas, compatible con SII
+- Para recetas: ingredientes chilenos, bajos en FODMAPs, con macros aproximados
+- Para NEAT: recuerda que 8000-10000 pasos/día es clave para recomposición femenina
+- Responde en español, directo y útil`;
+
+function buildCtx(){
+  const defRecent=getDeficitRange(
+    new Date(Date.now()-14*86400000).toISOString().slice(0,10),today()
+  );
+  const awToday=(DB.applewatch||[]).find(a=>a.date===today());
+  return `DATOS HOY (${today()}, ${new Date().toLocaleDateString('es-ES',{weekday:'long'})}):
+META PASOS DIARIA: ${DB.neatGoal||8000}
+PASOS HOY: ${awToday?.steps||'no registrado'}
+APPLE WATCH HOY: ${JSON.stringify(awToday||null)}
+ENTRENAMIENTOS últimos 15: ${JSON.stringify(DB.workouts.slice(0,15))}
+NUTRICIÓN últimos 14 días: ${JSON.stringify(DB.nutrition.slice(0,14))}
+APPLE WATCH últimos 14 días: ${JSON.stringify((DB.applewatch||[]).slice(0,14))}
+DÉFICIT CALCULADO últimos 14 días: ${JSON.stringify(defRecent)}
+MEDIDAS últimas 6: ${JSON.stringify(DB.measurements.slice(0,6))}
+${DB.importedHistory?'HISTORIAL PREVIO:\n'+DB.importedHistory.slice(0,3000):''}`;
+}
+
+function saveImport(){
+  DB.importedHistory=document.getElementById('import-txt').value;saveDB();
+  document.getElementById('import-status').textContent='✓ Historial guardado';
+  setTimeout(()=>{const p=document.getElementById('import-panel');if(p.classList.contains('on'))p.classList.remove('on');},1500);
+}
+function loadImport(){
+  document.getElementById('import-txt').value=DB.importedHistory||'';
+  if(DB.importedHistory)document.getElementById('import-status').textContent='✓ Historial guardado';
+}
+
+function renderChat(){
+  const area=document.getElementById('chat-area');
+  if(!DB.chatHistory.length){
+    area.innerHTML='<div class="empty"><div class="empty-ico">🤖</div><div style="font-size:13px;line-height:1.6">¡Hola Danielle!<br>Soy tu coach integral. Usa los botones de arriba<br>o escríbeme directamente.</div></div>';return;
+  }
+  area.innerHTML=DB.chatHistory.map(m=>`<div class="msg ${m.role==='user'?'u':'a'}"><div class="bubble">${esc(m.content)}</div></div>`).join('');
+  area.scrollTop=area.scrollHeight;
+}
+function clearChat(){if(!confirm('¿Borrar historial del chat?'))return;DB.chatHistory=[];saveDB();renderChat();}
+function quickAsk(q){document.getElementById('chat-inp').value=q;sendMsg();}
+function askIngredients(){
+  const txt=document.getElementById('ingredients-txt').value.trim();
+  if(!txt){alert('Escribe los ingredientes primero');return;}
+  const q=`Tengo estos ingredientes en casa: ${txt}\n\nDame 3 opciones de comidas que pueda preparar con esto. Para cada opción: nombre, preparación rápida, macros aproximados (proteína, carbos, grasa, kcal). Compatible con SII, ingredientes chilenos. Prioriza la que tenga más proteína.`;
+  document.getElementById('chat-inp').value=q;
+  tog('ingredients-panel');
+  sendMsg();
+}
+
+async function sendMsg(){
+  const inp=document.getElementById('chat-inp');
+  const text=inp.value.trim();if(!text)return;
+  inp.value='';
+  DB.chatHistory.push({role:'user',content:text});renderChat();
+  const area=document.getElementById('chat-area');
+  const loadEl=document.createElement('div');loadEl.className='msg a';
+  loadEl.innerHTML='<div class="bubble" style="color:var(--mut)"><span class="spin"></span>Analizando tus datos...</div>';
+  area.appendChild(loadEl);area.scrollTop=area.scrollHeight;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1400,
+        system:SYSTEM+'\n\n'+buildCtx(),
+        messages:DB.chatHistory.map(m=>({role:m.role,content:m.content}))})
+    });
+    const data=await res.json();
+    const reply=(data.content||[]).map(b=>b.text||'').join('')||'Sin respuesta.';
+    loadEl.remove();DB.chatHistory.push({role:'assistant',content:reply});saveDB();renderChat();
+  }catch(e){
+    loadEl.remove();DB.chatHistory.push({role:'assistant',content:'⚠️ Error de conexión. Intenta de nuevo.'});renderChat();
+  }
+}
+
+// ── IMAGE ──
+function previewImg(iId,pId,zId){
+  const file=document.getElementById(iId).files[0];if(!file)return;
+  const r=new FileReader();r.onload=e=>{const img=document.getElementById(pId);img.src=e.target.result;img.classList.add('on');document.getElementById(zId).classList.add('has-img');};r.readAsDataURL(file);
+}
+function resetScan(p){
+  ['img-preview','img-zone','scan-result','scan-data','scan-status','save-btn'].forEach(s=>{
+    const el=document.getElementById(p+'-'+s);if(!el)return;
+    if(s==='img-preview'){el.src='';el.classList.remove('on');}
+    else if(s==='img-zone')el.classList.remove('has-img');
+    else if(s==='scan-result')el.classList.remove('on');
+    else if(s==='scan-data'||s==='scan-status')el.innerHTML='';
+    else if(s==='save-btn')el.style.display='none';
+  });
+  const ri=document.getElementById(p+'-img-input');if(ri)ri.value='';
+  if(p==='w')pendingW=null;if(p==='n')pendingN=null;if(p==='aw')pendingAW=null;
+}
+async function imgToB64(iId){
+  const file=document.getElementById(iId).files[0];if(!file)return null;
+  return new Promise(res=>{const r=new FileReader();r.onload=e=>res(e.target.result.split(',')[1]);r.readAsDataURL(file);});
+}
+async function callVision(b64,prompt){
+  const res=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1200,
+      messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},{type:'text',text:prompt}]}]})
+  });
+  const data=await res.json();return (data.content||[]).map(b=>b.text||'').join('');
+}
+
+async function scanPreWorkout(){
+  const b64=await imgToB64('pre-img-input');
+  if(!b64){document.getElementById('pre-scan-status').textContent='⚠️ Selecciona una imagen primero';return;}
+  const btn=document.getElementById('pre-scan-btn');btn.innerHTML='<span class="spin"></span>Optimizando...';btn.disabled=true;
+  try{
+    const reply=await callVision(b64,
+      `Eres un coach experto en recomposición corporal femenina. Danielle (~55kg, objetivo: reducir grasa abdominal y aumentar glúteos, menos de 2 meses entrenando, Speediance Gym Monster en casa, 4x semana fuerza 30-40min, fase preparación, limitación: a veces solo puede cambiar ejercicios no series).
+
+Analiza este plan de Speediance y responde:
+1. EJERCICIOS DETECTADOS: lista lo que ves (ejercicio, series, reps, carga)
+2. EVALUACIÓN: ¿sirve para su objetivo? ¿hay algo subóptimo?
+3. OPTIMIZACIÓN CONCRETA: qué cambiar HOY y por qué (sé específico, no genérico)
+4. ORDEN CORRECTO si el orden es subóptimo
+
+Evidencia: para recomposición femenina priorizar ejercicios compuestos de glúteos (hip thrust, RDL, sentadilla), RPE 7-8, progresión de carga. Sé directo. En español.`
+    );
+    document.getElementById('pre-scan-data').textContent=reply;
+    document.getElementById('pre-scan-result').classList.add('on');
+    document.getElementById('pre-scan-status').textContent='✓ Análisis listo';
+  }catch(e){document.getElementById('pre-scan-status').textContent='⚠️ Error. Intenta de nuevo.';}
+  btn.innerHTML='🔍 Optimizar plan';btn.disabled=false;
+}
+
+async function scanMenu(){
+  const b64=await imgToB64('menu-img-input');
+  if(!b64){document.getElementById('menu-scan-status').textContent='⚠️ Selecciona una imagen primero';return;}
+  const btn=document.getElementById('menu-scan-btn');btn.innerHTML='<span class="spin"></span>Analizando menú...';btn.disabled=true;
+  try{
+    const reply=await callVision(b64,
+      `Eres nutricionista experto. Danielle (~55kg, objetivo recomposición corporal, déficit ~300-500 kcal, necesita ~90-100g proteína/día, tiene SII — evita alimentos inflamatorios y altos en FODMAPs como exceso de cebolla, ajo, lácteos, gluten en exceso, legumbres).
+
+Analiza este menú de restaurante y responde:
+1. TOP 3 MEJORES OPCIONES: las más alineadas a su objetivo (alta proteína, déficit, SII-compatible)
+2. Para cada opción: proteína estimada, calorías aprox, por qué es buena elección
+3. MODIFICACIONES: qué pedir diferente (ej: "sin salsa", "aderezo aparte", "doble porción proteína")
+4. QUÉ EVITAR y por qué (una línea)
+
+Sé específico con los platos del menú. En español.`
+    );
+    document.getElementById('menu-scan-data').textContent=reply;
+    document.getElementById('menu-scan-result').classList.add('on');
+    document.getElementById('menu-scan-status').textContent='✓ Recomendación lista';
+  }catch(e){document.getElementById('menu-scan-status').textContent='⚠️ Error. Intenta de nuevo.';}
+  btn.innerHTML='🔍 Analizar menú';btn.disabled=false;
+}
+
+async function scanWorkout(){
+  const b64=await imgToB64('w-img-input');
+  if(!b64){document.getElementById('w-scan-status').textContent='⚠️ Selecciona una imagen primero';return;}
+  const btn=document.getElementById('w-scan-btn');btn.innerHTML='<span class="spin"></span>Analizando...';btn.disabled=true;
+  try{
+    const text=await callVision(b64,`Extrae datos de esta imagen de entrenamiento (Speediance, Apple Watch u otra app). SOLO JSON sin backticks:
+{"date":"YYYY-MM-DD o null","type":"tipo inferido","duration":min_o_null,"volume":kg_o_null,"fc":bpm_prom_o_null,"fcmax":bpm_max_o_null,"calories_burned":kcal_o_null,"exercises":"ejercicios/series/reps/peso","notes":"otros datos"}`);
+    let parsed;try{parsed=JSON.parse(text.replace(/```json|```/g,'').trim());}catch{throw new Error('No pude leer los datos');}
+    pendingW={...parsed,date:parsed.date||today()};
+    document.getElementById('w-scan-data').innerHTML=`
+      <div class="grid2" style="gap:8px;font-size:13px">
+        ${parsed.type?`<div><span style="font-size:10px;color:var(--mut)">TIPO</span><br>${esc(parsed.type)}</div>`:''}
+        ${parsed.duration?`<div><span style="font-size:10px;color:var(--mut)">DURACIÓN</span><br><strong style="color:var(--acc)">${esc(parsed.duration)} min</strong></div>`:''}
+        ${parsed.volume?`<div><span style="font-size:10px;color:var(--mut)">VOLUMEN</span><br><strong style="color:var(--ora)">${parseInt(parsed.volume).toLocaleString()} kg</strong></div>`:''}
+        ${parsed.fc?`<div><span style="font-size:10px;color:var(--mut)">FC PROM</span><br><strong style="color:var(--blu)">${esc(parsed.fc)} bpm</strong></div>`:''}
+        ${parsed.calories_burned?`<div><span style="font-size:10px;color:var(--mut)">KCAL</span><br>${esc(parsed.calories_burned)}</div>`:''}
+      </div>
+      ${parsed.exercises?`<div style="margin-top:10px;font-size:12px;color:var(--mut);border-top:1px solid var(--bor);padding-top:8px;white-space:pre-line">${esc(parsed.exercises)}</div>`:''}`;
+    document.getElementById('w-scan-result').classList.add('on');document.getElementById('w-save-btn').style.display='inline-block';
+    document.getElementById('w-scan-status').textContent='✓ Revisa y guarda';
+  }catch(e){document.getElementById('w-scan-status').textContent='⚠️ '+e.message;}
+  btn.innerHTML='🔍 Analizar';btn.disabled=false;
+}
+function saveScanWorkout(){
+  if(!pendingW)return;
+  DB.workouts.unshift({id:Date.now(),date:pendingW.date||today(),type:pendingW.type||'Fuerza',
+    duration:pendingW.duration||'',volume:pendingW.volume||'',fc:pendingW.fc||'',fcmax:pendingW.fcmax||'',
+    calories_burned:pendingW.calories_burned||'',rpe:'',exercises:pendingW.exercises||'',notes:pendingW.notes||'',source:'scan'});
+  saveDB();resetScan('w');const p=document.getElementById('w-scan');if(p.classList.contains('on'))p.classList.remove('on');
+  renderWorkouts();updateStats();
+}
+
+async function scanNutrition(){
+  const b64=await imgToB64('n-img-input');
+  if(!b64){document.getElementById('n-scan-status').textContent='⚠️ Selecciona una imagen primero';return;}
+  const btn=document.getElementById('n-scan-btn');btn.innerHTML='<span class="spin"></span>Analizando...';btn.disabled=true;
+  try{
+    const text=await callVision(b64,`Analiza esta imagen nutricional (plato, etiqueta, app). SOLO JSON sin backticks:
+{"date":"YYYY-MM-DD o null","calories":num_o_null,"protein":g_o_null,"carbs":g_o_null,"fat":g_o_null,"water":L_o_null,"meals":"descripción alimentos","notes":"observaciones"}`);
+    let parsed;try{parsed=JSON.parse(text.replace(/```json|```/g,'').trim());}catch{throw new Error('No pude leer los datos');}
+    pendingN={...parsed,date:parsed.date||today()};
+    document.getElementById('n-scan-data').innerHTML=`
+      <div class="macro-row" style="margin-bottom:8px">
+        ${parsed.calories?`<div class="macro"><div class="macro-v" style="color:var(--acc)">${esc(parsed.calories)}</div><div class="macro-l">kcal</div></div>`:''}
+        ${parsed.protein?`<div class="macro"><div class="macro-v" style="color:var(--blu)">${esc(parsed.protein)}g</div><div class="macro-l">prot</div></div>`:''}
+        ${parsed.carbs?`<div class="macro"><div class="macro-v" style="color:var(--ora)">${esc(parsed.carbs)}g</div><div class="macro-l">carbs</div></div>`:''}
+        ${parsed.fat?`<div class="macro"><div class="macro-v" style="color:var(--red)">${esc(parsed.fat)}g</div><div class="macro-l">grasa</div></div>`:''}
+      </div>
+      ${parsed.meals?`<div style="font-size:12px;color:var(--mut)">${esc(parsed.meals)}</div>`:''}`;
+    document.getElementById('n-scan-result').classList.add('on');document.getElementById('n-save-btn').style.display='inline-block';
+    document.getElementById('n-scan-status').textContent='✓ Revisa y guarda';
+  }catch(e){document.getElementById('n-scan-status').textContent='⚠️ '+e.message;}
+  btn.innerHTML='🔍 Analizar';btn.disabled=false;
+}
+function saveScanNutrition(){
+  if(!pendingN)return;
+  DB.nutrition.unshift({id:Date.now(),date:pendingN.date||today(),calories:pendingN.calories||'',
+    protein:pendingN.protein||'',carbs:pendingN.carbs||'',fat:pendingN.fat||'',water:pendingN.water||'',
+    meals:pendingN.meals||'',notes:pendingN.notes||'',source:'scan'});
+  saveDB();resetScan('n');const p=document.getElementById('n-scan');if(p.classList.contains('on'))p.classList.remove('on');
+  renderNutrition();updateStats();
+}
+
+async function scanAppleWatch(){
+  const b64=await imgToB64('aw-img-input');
+  if(!b64){document.getElementById('aw-scan-status').textContent='⚠️ Selecciona una imagen primero';return;}
+  const btn=document.getElementById('aw-scan-btn');btn.innerHTML='<span class="spin"></span>Leyendo...';btn.disabled=true;
+  try{
+    const text=await callVision(b64,`Extrae datos de esta captura de Apple Watch (Actividad, Anillos, Resumen ejercicio, calorías). SOLO JSON sin backticks:
+{"date":"YYYY-MM-DD o null","active_calories":kcal_activas_o_null,"total_calories":TDEE_total_dia_o_null,"workout_calories":kcal_entreno_o_null,"exercise_minutes":min_o_null,"steps":pasos_o_null,"notes":"otros datos"}`);
+    let parsed;try{parsed=JSON.parse(text.replace(/```json|```/g,'').trim());}catch{throw new Error('No pude leer los datos');}
+    pendingAW={...parsed,date:parsed.date||today()};
+    document.getElementById('aw-scan-data').innerHTML=`
+      <div class="grid3" style="gap:8px;text-align:center">
+        ${parsed.active_calories?`<div><div style="font-size:20px;font-weight:900;color:var(--red)">${esc(parsed.active_calories)}</div><div style="font-size:10px;color:var(--mut)">kcal activas</div></div>`:''}
+        ${parsed.total_calories?`<div><div style="font-size:20px;font-weight:900;color:var(--ora)">${esc(parsed.total_calories)}</div><div style="font-size:10px;color:var(--mut)">kcal totales</div></div>`:''}
+        ${parsed.steps?`<div><div style="font-size:20px;font-weight:900;color:var(--acc)">${parseInt(parsed.steps).toLocaleString()}</div><div style="font-size:10px;color:var(--mut)">pasos</div></div>`:''}
+      </div>`;
+    document.getElementById('aw-scan-result').classList.add('on');document.getElementById('aw-save-btn').style.display='inline-block';
+    document.getElementById('aw-scan-status').textContent='✓ Revisa y guarda';
+  }catch(e){document.getElementById('aw-scan-status').textContent='⚠️ '+e.message;}
+  btn.innerHTML='🔍 Analizar';btn.disabled=false;
+}
+function saveScanAW(){
+  if(!pendingAW)return;
+  DB.applewatch=DB.applewatch.filter(x=>x.date!==pendingAW.date);
+  DB.applewatch.unshift({id:Date.now(),date:pendingAW.date||today(),
+    active:pendingAW.active_calories||'',total:pendingAW.total_calories||'',
+    workout:pendingAW.workout_calories||'',exmin:pendingAW.exercise_minutes||'',
+    steps:pendingAW.steps||'',notes:pendingAW.notes||'',source:'scan'});
+  DB.applewatch.sort((a,b)=>b.date.localeCompare(a.date));
+  saveDB();resetScan('aw');const p=document.getElementById('aw-scan');if(p.classList.contains('on'))p.classList.remove('on');
+  renderDeficit();renderNEAT();updateStats();
+}
+
+function addAW(){
+  const date=document.getElementById('aw-date').value||today();
+  DB.applewatch=DB.applewatch.filter(x=>x.date!==date);
+  DB.applewatch.unshift({id:Date.now(),date,active:document.getElementById('aw-active').value,
+    total:document.getElementById('aw-total').value,workout:document.getElementById('aw-workout').value,
+    exmin:document.getElementById('aw-exmin').value,steps:document.getElementById('aw-steps').value,notes:''});
+  DB.applewatch.sort((a,b)=>b.date.localeCompare(a.date));
+  saveDB();['aw-active','aw-total','aw-workout','aw-exmin','aw-steps'].forEach(id=>document.getElementById(id).value='');
+  const p=document.getElementById('aw-form');if(p.classList.contains('on'))p.classList.remove('on');
+  renderDeficit();renderNEAT();updateStats();
+}
+
+function addWorkout(){
+  DB.workouts.unshift({id:Date.now(),date:document.getElementById('w-date').value||today(),
+    type:document.getElementById('w-type').value,duration:document.getElementById('w-dur').value,
+    volume:document.getElementById('w-vol').value,fc:document.getElementById('w-fc').value,
+    calories_burned:document.getElementById('w-kcal').value,rpe:document.getElementById('w-rpe').value,
+    exercises:document.getElementById('w-exer').value,notes:document.getElementById('w-notes').value});
+  saveDB();
+  ['w-dur','w-vol','w-fc','w-kcal','w-exer','w-notes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('w-rpe').value=5;document.getElementById('w-rpe-v').textContent='5/10';
+  const p=document.getElementById('w-form');if(p.classList.contains('on'))p.classList.remove('on');
+  renderWorkouts();updateStats();
+}
+function delWorkout(id){DB.workouts=DB.workouts.filter(w=>w.id!==id);saveDB();renderWorkouts();updateStats();}
+function renderWorkouts(){
+  document.getElementById('w-sub').textContent=DB.workouts.length+' sesiones registradas';
+  const list=document.getElementById('w-list');
+  if(!DB.workouts.length){list.innerHTML='<div class="empty"><div class="empty-ico">💪</div>Sin sesiones aún</div>';return;}
+  list.innerHTML=DB.workouts.map(w=>`
+    <div class="entry">
+      <div class="entry-hdr">
+        <div><div class="meta">
+          <span class="badge" style="background:#c8f54222;color:var(--acc);border:1px solid #c8f54244">${esc(w.type)}</span>
+          ${w.duration?`<span class="badge" style="background:#4da6ff22;color:var(--blu);border:1px solid #4da6ff33">${esc(w.duration)} min</span>`:''}
+          ${w.volume?`<span class="badge" style="background:#ff9f4322;color:var(--ora);border:1px solid #ff9f4333">${parseInt(w.volume).toLocaleString()} kg</span>`:''}
+          ${w.calories_burned?`<span class="badge" style="background:#ff4d6d22;color:var(--red);border:1px solid #ff4d6d33">🔥${esc(w.calories_burned)}</span>`:''}
+          ${w.source==='scan'?'<span style="font-size:10px;color:var(--mut)">📸</span>':''}
+        </div>
+        <div class="entry-date">${fmt(w.date)}${w.fc?' · FC '+esc(w.fc)+'bpm':''}${w.rpe?' · RPE '+esc(w.rpe)+'/10':''}</div></div>
+        <button class="del" onclick="delWorkout(${w.id})">✕</button>
+      </div>
+      ${w.exercises?`<div class="entry-text">${esc(w.exercises)}</div>`:''}
+      ${w.notes?`<div class="entry-note">${esc(w.notes)}</div>`:''}
+    </div>`).join('');
+}
+
+function addNutrition(){
+  const cal=document.getElementById('n-cal').value,prot=document.getElementById('n-prot').value;
+  if(!cal&&!prot){alert('Ingresa al menos calorías o proteína');return;}
+  DB.nutrition.unshift({id:Date.now(),date:document.getElementById('n-date').value||today(),
+    calories:cal,protein:prot,carbs:document.getElementById('n-carb').value,fat:document.getElementById('n-fat').value,
+    water:document.getElementById('n-water').value,meals:document.getElementById('n-meals').value,notes:document.getElementById('n-notes').value});
+  saveDB();['n-cal','n-prot','n-carb','n-fat','n-water','n-meals','n-notes'].forEach(id=>document.getElementById(id).value='');
+  const p=document.getElementById('n-form');if(p.classList.contains('on'))p.classList.remove('on');
+  renderNutrition();updateStats();
+}
+function delNutrition(id){DB.nutrition=DB.nutrition.filter(n=>n.id!==id);saveDB();renderNutrition();updateStats();}
+function renderNutrition(){
+  document.getElementById('n-sub').textContent=DB.nutrition.length+' días registrados';
+  const list=document.getElementById('n-list');
+  if(!DB.nutrition.length){list.innerHTML='<div class="empty"><div class="empty-ico">🥗</div>Sin registros aún</div>';return;}
+  list.innerHTML=DB.nutrition.map(n=>`
+    <div class="entry">
+      <div class="entry-hdr"><span class="entry-date">${fmt(n.date)}${n.source==='scan'?' 📸':''}</span>
+        <button class="del" onclick="delNutrition(${n.id})">✕</button></div>
+      <div class="macro-row">
+        ${n.calories?`<div class="macro"><div class="macro-v" style="color:var(--acc)">${esc(n.calories)}</div><div class="macro-l">kcal</div></div>`:''}
+        ${n.protein?`<div class="macro"><div class="macro-v" style="color:var(--blu)">${esc(n.protein)}g</div><div class="macro-l">prot</div></div>`:''}
+        ${n.carbs?`<div class="macro"><div class="macro-v" style="color:var(--ora)">${esc(n.carbs)}g</div><div class="macro-l">carbs</div></div>`:''}
+        ${n.fat?`<div class="macro"><div class="macro-v" style="color:var(--red)">${esc(n.fat)}g</div><div class="macro-l">grasa</div></div>`:''}
+        ${n.water?`<div class="macro"><div class="macro-v" style="color:#4dd8e8">${esc(n.water)}L</div><div class="macro-l">agua</div></div>`:''}
+      </div>
+      ${n.meals?`<div style="margin-top:8px;font-size:12px;color:var(--mut);white-space:pre-line">${esc(n.meals)}</div>`:''}
+      ${n.notes?`<div class="entry-note">${esc(n.notes)}</div>`:''}
+    </div>`).join('');
+}
+
+function addMeasurement(){
+  const w=document.getElementById('m-w').value,bf=document.getElementById('m-bf').value;
+  if(!w&&!bf){alert('Ingresa al menos peso o % grasa');return;}
+  DB.measurements.unshift({id:Date.now(),date:document.getElementById('m-date').value||today(),
+    weight:w,bodyFat:bf,waist:document.getElementById('m-wai').value,abdomen:document.getElementById('m-abd').value,
+    hip:document.getElementById('m-hip').value,glute:document.getElementById('m-glu').value,
+    thigh:document.getElementById('m-thi').value,arm:document.getElementById('m-arm').value,notes:document.getElementById('m-notes').value});
+  saveDB();['m-w','m-bf','m-wai','m-abd','m-hip','m-glu','m-thi','m-arm','m-notes'].forEach(id=>document.getElementById(id).value='');
+  const p=document.getElementById('m-form');if(p.classList.contains('on'))p.classList.remove('on');
+  renderMeasurements();updateStats();
+}
+function delMeasurement(id){DB.measurements=DB.measurements.filter(m=>m.id!==id);saveDB();renderMeasurements();}
+function renderMeasurements(){
+  document.getElementById('m-sub').textContent=DB.measurements.length+' registros';
+  const latEl=document.getElementById('m-latest'),list=document.getElementById('m-list');
+  if(!DB.measurements.length){latEl.innerHTML='';list.innerHTML='<div class="empty"><div class="empty-ico">📏</div>Sin medidas aún</div>';return;}
+  const cur=DB.measurements[0],prev=DB.measurements[1];
+  const diff=key=>{
+    if(!prev||!cur[key]||!prev[key])return'';
+    const d=(parseFloat(cur[key])-parseFloat(prev[key])).toFixed(1);
+    const up=parseFloat(d)>0;
+    const col=(key==='weight'||key==='waist'||key==='abdomen')?(up?'var(--red)':'var(--acc)'):(key==='glute'||key==='thigh')?(up?'var(--acc)':'var(--mut)'):'var(--mut)';
+    return`<div class="mdiff" style="color:${col}">${up?'+':''}${d}</div>`;
+  };
+  const fields=[{k:'weight',l:'Peso',u:'kg'},{k:'bodyFat',l:'% Grasa',u:'%'},{k:'waist',l:'Cintura',u:'cm'},
+    {k:'abdomen',l:'Abdomen',u:'cm'},{k:'hip',l:'Cadera',u:'cm'},{k:'glute',l:'Glúteo',u:'cm'},
+    {k:'thigh',l:'Muslo',u:'cm'},{k:'arm',l:'Brazo',u:'cm'}].filter(f=>cur[f.k]);
+  latEl.innerHTML=`<div class="wcard" style="margin-bottom:10px">
+    <div class="wtitle">ÚLTIMA MEDICIÓN — ${fmt(cur.date)}</div>
+    <div class="mgrid">${fields.map(({k,l,u})=>`<div class="mitem"><div class="mval">${esc(cur[k])}<span class="munit">${u}</span></div>
+      <div style="font-size:10px;color:var(--mut)">${l}</div>${diff(k)}</div>`).join('')}
+    </div>${cur.notes?`<div class="entry-note" style="margin-top:10px">${esc(cur.notes)}</div>`:''}
+  </div>`;
+  list.innerHTML=DB.measurements.slice(1).map(m=>`
+    <div class="entry" style="opacity:.65">
+      <div class="entry-hdr"><span class="entry-date">${fmt(m.date)}</span>
+        <button class="del" onclick="delMeasurement(${m.id})">✕</button></div>
+      <div class="hrow" style="font-size:12px">
+        ${m.weight?`<span>⚖️ ${esc(m.weight)}kg</span>`:''}${m.bodyFat?`<span>📊 ${esc(m.bodyFat)}%</span>`:''}
+        ${m.waist?`<span>📏 ${esc(m.waist)}cm</span>`:''}${m.glute?`<span>🍑 ${esc(m.glute)}cm</span>`:''}
+      </div>
+    </div>`).join('');
+}
+
+function weekStart(o){const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7)+(o*7));return d.toISOString().slice(0,10);}
+function weekEnd(o){const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7)+6+(o*7));return d.toISOString().slice(0,10);}
+function changeWeek(dir){weekOffset+=dir;renderWeek();}
+function renderWeek(){
+  const ws=weekStart(weekOffset),we=weekEnd(weekOffset);
+  const inR=d=>d>=ws&&d<=we;
+  const wk=DB.workouts.filter(w=>inR(w.date));
+  const nk=DB.nutrition.filter(n=>inR(n.date));
+  const awk=(DB.applewatch||[]).filter(a=>inR(a.date));
+  const defk=getDeficitRange(ws,we);
+  const sum=(arr,key)=>arr.reduce((a,b)=>a+(parseFloat(b[key])||0),0);
+  const avg=(arr,key)=>{const f=arr.filter(x=>x[key]);return f.length?(sum(f,key)/f.length).toFixed(1):'-';};
+  const wsFmt=new Date(ws+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+  const weFmt=new Date(we+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+  document.getElementById('week-range').textContent=wsFmt+' — '+weFmt;
+  const wDates=[];
+  for(let i=0;i<7;i++){const d=new Date(ws+'T12:00:00');d.setDate(d.getDate()+i);wDates.push(d.toISOString().slice(0,10));}
+  const days=['L','M','X','J','V','S','D'];
+  const goal=DB.neatGoal||8000;
+  const dots=days.map((day,i)=>{
+    const date=wDates[i];
+    const hasW=DB.workouts.some(w=>w.date===date);
+    const hasN=DB.nutrition.some(n=>n.date===date);
+    const awDay=(DB.applewatch||[]).find(a=>a.date===date);
+    const steps=parseInt(awDay?.steps||0);
+    const stepsOk=steps>=goal;
+    const def=getDeficitForDate(date);
+    return`<div style="text-align:center"><div style="font-size:9px;color:var(--mut);margin-bottom:4px">${day}</div>
+      <div style="display:flex;flex-direction:column;gap:2px;align-items:center">
+        <div style="width:8px;height:8px;border-radius:50%;background:${hasW?'var(--acc)':'var(--bor)'}"></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:${hasN?'var(--blu)':'var(--bor)'}"></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:${steps>0?(stepsOk?'var(--acc)':'var(--ora)'):'var(--bor)'}"></div>
+        ${def?`<div style="font-size:7px;color:${defColor(def.deficit)};font-weight:700">${def.deficit>0?'+':''}${Math.round(def.deficit/100)*100}</div>`:'<div style="height:10px"></div>'}
+      </div></div>`;
+  }).join('');
+
+  const totalDef=defk.reduce((a,b)=>a+b.deficit,0);
+  const avgStepsWeek=awk.length?Math.round(sum(awk,'steps')/awk.length):0;
+  const neatKcalWeek=stepsToNeatKcal(avgStepsWeek);
+
+  document.getElementById('week-content').innerHTML=`
+    <div class="wcard">
+      <div class="wtitle">ACTIVIDAD — SEMANA</div>
+      <div style="display:flex;justify-content:space-around;margin-bottom:8px">${dots}</div>
+      <div style="display:flex;gap:8px;font-size:10px;color:var(--mut);justify-content:center;flex-wrap:wrap">
+        <span>🟢 Entreno</span><span>🔵 Nutrición</span><span>🟠 Pasos</span><span style="color:var(--acc)">= déficit</span>
+      </div>
+    </div>
+
+    ${defk.length?`<div class="wcard">
+      <div class="wtitle">🔥 DÉFICIT SEMANAL</div>
+      <div class="wgrid">
+        <div class="witem"><div class="wval" style="color:${defColor(totalDef)}">${totalDef>0?'+':''}${Math.round(totalDef)}</div><div class="wlbl">kcal déficit total</div></div>
+        <div class="witem"><div class="wval" style="color:${defColor(totalDef/defk.length)}">${Math.round(totalDef/defk.length)}</div><div class="wlbl">déficit/día prom</div></div>
+        <div class="witem"><div class="wval">${defk.length}/7</div><div class="wlbl">días con datos</div></div>
+        <div class="witem"><div class="wval" style="color:var(--acc)">${(totalDef/7700).toFixed(3)}</div><div class="wlbl">kg grasa est.</div></div>
+      </div>
+    </div>`:''}
+
+    <div class="wcard">
+      <div class="wtitle">👟 NEAT SEMANAL</div>
+      <div class="wgrid">
+        <div class="witem"><div class="wval" style="color:${avgStepsWeek>=goal?'var(--acc)':avgStepsWeek>=goal*0.7?'var(--ora)':'var(--red)'}">${avgStepsWeek.toLocaleString()}</div><div class="wlbl">pasos/día prom</div></div>
+        <div class="witem"><div class="wval" style="color:var(--ora)">~${neatKcalWeek}</div><div class="wlbl">kcal NEAT/día</div></div>
+        <div class="witem"><div class="wval">${awk.filter(a=>parseInt(a.steps||0)>=goal).length}/7</div><div class="wlbl">días meta cumplida</div></div>
+        <div class="witem"><div class="wval">${goal.toLocaleString()}</div><div class="wlbl">meta pasos</div></div>
+      </div>
+    </div>
+
+    <div class="wcard">
+      <div class="wtitle">💪 ENTRENOS — ${wk.length} sesiones</div>
+      <div class="wgrid">
+        <div class="witem"><div class="wval">${wk.length}</div><div class="wlbl">sesiones</div></div>
+        <div class="witem"><div class="wval">${wk.reduce((a,b)=>a+(parseInt(b.duration)||0),0)}</div><div class="wlbl">min totales</div></div>
+        <div class="witem"><div class="wval">${wk.reduce((a,b)=>a+(parseInt(b.volume)||0),0)>0?wk.reduce((a,b)=>a+(parseInt(b.volume)||0),0).toLocaleString():'-'}</div><div class="wlbl">kg volumen</div></div>
+        <div class="witem"><div class="wval">${avg(wk,'fc')}</div><div class="wlbl">FC prom</div></div>
+      </div>
+      ${wk.length?`<div style="margin-top:10px;font-size:12px;color:var(--mut)">${wk.map(w=>`<div style="padding:3px 0;border-bottom:1px solid var(--bor)">• ${fmt(w.date)} — ${esc(w.type)}${w.duration?' ('+esc(w.duration)+' min)':''}${w.calories_burned?' 🔥'+esc(w.calories_burned)+'kcal':''}</div>`).join('')}</div>`:''}
+    </div>
+
+    <div class="wcard">
+      <div class="wtitle">🥗 NUTRICIÓN — ${nk.length} días</div>
+      <div class="wgrid">
+        <div class="witem"><div class="wval">${nk.length?(sum(nk,'calories')/nk.length).toFixed(0):'-'}</div><div class="wlbl">kcal/día prom</div></div>
+        <div class="witem"><div class="wval">${avg(nk,'protein')}</div><div class="wlbl">g proteína/día</div></div>
+        <div class="witem"><div class="wval">${nk.length?sum(nk,'calories').toFixed(0):'-'}</div><div class="wlbl">kcal totales</div></div>
+        <div class="witem"><div class="wval">${avg(nk,'water')}</div><div class="wlbl">L agua/día</div></div>
+      </div>
+    </div>`;
+}
+
+loadDB();loadImport();renderChat();renderWorkouts();renderNutrition();renderMeasurements();updateStats();
+</script>
+</body>
+</html>
